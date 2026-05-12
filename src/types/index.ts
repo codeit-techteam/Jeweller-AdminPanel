@@ -1,0 +1,203 @@
+export type AdminRole = "super_admin" | "admin" | "editor";
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  fullName?: string;
+  role: AdminRole;
+  isBlocked?: boolean;
+}
+
+export interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+  message?: string;
+}
+
+export interface DashboardStats {
+  totalUsers: number;
+  totalBoutiques: number;
+  totalProducts: number;
+  totalCollections: number;
+}
+
+export interface MarketplaceUser {
+  id: string;
+  name: string;
+  phone: string | null;
+  profile_image: string | null;
+  created_at: string | null;
+}
+
+export interface ProductSpecifications {
+  metal?: string;
+  approxWeight?: string;
+  diamondCarat?: string;
+  dimensions?: string;
+}
+
+export interface ProductPriceBreakupWrite {
+  gold?: number | null;
+  gemstone?: number | null;
+  makingCharge?: number | null;
+  gst?: number | null;
+  total?: number | null;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  status: "draft" | "active" | "archived";
+  category: string;
+  category_name?: string;
+  category_id?: string | null;
+  boutique_id?: string | null;
+  primary_boutique_id?: string | null;
+  boutique_name?: string;
+  price: number;
+  rating?: number | null;
+  reviews_count?: number;
+  discount_percentage?: number | null;
+  createdAt: string;
+  updatedAt?: string | null;
+  image?: string | null;
+  thumbnail_image?: string | null;
+  primary_image?: string | null;
+  video_url?: string | null;
+  video_thumbnail?: string | null;
+  description?: string | null;
+  is_trending?: boolean;
+  trending?: boolean;
+  images: string[];
+  gallery_images?: string[];
+  available_sizes?: string[];
+  available_metals?: string[];
+  specifications?: ProductSpecifications;
+  price_breakup?: ProductPriceBreakupWrite;
+  gender?: string | null;
+  occasion?: string | null;
+  style?: string | null;
+  collection_name?: string | null;
+  product_images?: Array<{
+    id: string;
+    image_url: string;
+    is_primary?: boolean;
+    sort_order?: number;
+  }>;
+}
+
+export interface ProductWritePayload {
+  name: string;
+  price: number;
+  category_id?: string | null;
+  boutique_id?: string | null;
+  primary_boutique_id?: string | null;
+  image?: string | null;
+  thumbnail_image?: string | null;
+  primary_image?: string | null;
+  video_url?: string | null;
+  video_thumbnail?: string | null;
+  description?: string | null;
+  is_trending?: boolean;
+  trending?: boolean;
+  status?: "draft" | "active" | "archived";
+  images?: string[];
+  product_images?: Array<{
+    image_url: string;
+    is_primary?: boolean;
+    sort_order?: number;
+  }>;
+  rating?: number | null;
+  reviews_count?: number;
+  discount_percentage?: number | null;
+  available_sizes?: string[];
+  available_metals?: string[];
+  specifications?: ProductSpecifications;
+  price_breakup?: ProductPriceBreakupWrite;
+  gender?: string | null;
+  occasion?: string | null;
+  style?: string | null;
+  collection_name?: string | null;
+}
+
+export interface CategoryOption {
+  id: string;
+  name: string;
+}
+
+export interface Boutique {
+  id: string;
+  name: string;
+  location: string | null;
+  rating: number | null;
+  image: string | null;
+}
+
+export type BoutiqueStatus = "active" | "inactive";
+
+export interface BoutiqueDetails extends Boutique {
+  description: string | null;
+  address: string | null;
+  full_address?: string | null;
+  phone: string | null;
+  phone_number?: string | null;
+  verified: boolean;
+  is_verified?: boolean;
+  featured: boolean;
+  status: BoutiqueStatus;
+  contact_number: string | null;
+  whatsapp: string | null;
+  whatsapp_number?: string | null;
+  instagram: string | null;
+  instagram_url?: string | null;
+  website_url?: string | null;
+  logo_url?: string | null;
+  banner_images?: string[];
+  gallery_images?: string[];
+  opening_time?: string | null;
+  closing_time?: string | null;
+  working_days?: string[];
+  reviews_count?: number;
+  is_active?: boolean;
+  collections?: Array<{ id: string; name: string; slug: string }>;
+  linked_product_ids?: string[];
+  opening_hours: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  deleted_at: string | null;
+}
+
+export interface UpdateBoutiquePayload {
+  name: string;
+  slug?: string | null;
+  description: string | null;
+  address: string | null;
+  full_address?: string | null;
+  phone: string | null;
+  phone_number?: string | null;
+  location: string;
+  rating: number;
+  image: string | null;
+  logo_url?: string | null;
+  banner_images?: string[];
+  gallery_images?: string[];
+  verified: boolean;
+  is_verified?: boolean;
+  featured: boolean;
+  is_active?: boolean;
+  status: BoutiqueStatus;
+  contact_number: string | null;
+  whatsapp: string | null;
+  whatsapp_number?: string | null;
+  instagram: string | null;
+  instagram_url?: string | null;
+  website_url?: string | null;
+  opening_time?: string | null;
+  closing_time?: string | null;
+  working_days?: string[];
+  reviews_count?: number;
+  collections?: Array<{ id?: string; name: string; slug?: string }>;
+  linked_product_ids?: string[];
+  product_assignments?: Array<{ product_id: string; collection_slug: string }>;
+  opening_hours: string | null;
+}
