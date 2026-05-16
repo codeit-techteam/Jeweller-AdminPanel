@@ -6,6 +6,13 @@ export const ROUTES = {
   boutiques: "/boutiques",
   users: "/users",
   appointments: "/appointments",
+  occasions: "/occasions",
+  categories: "/categories",
+  menu: "/menu-categories",
+  featured: "/featured-sections",
+  offers: "/offers",
+  gifts: "/gifts",
   productDetails: (id: string) => `/products/${id}`,
   newProduct: "/products/new",
+  relationshipSections: "/relationship-sections",
 };
