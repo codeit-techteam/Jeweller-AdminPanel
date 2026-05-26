@@ -3,7 +3,7 @@ import type { ApiResponse, Boutique, BoutiqueDetails, UpdateBoutiquePayload } fr
 
 export async function listBoutiques() {
   console.info("[boutiques:debug] Fetching boutiques from", "/boutiques");
-  const { data } = await api.get<ApiResponse<Boutique[]>>("/boutiques");
+  const { data } = await api.get<ApiResponse<Boutique[]>>("/boutiques", { params: { includeAll: "true" } });
   console.info("[boutiques:debug] API response", data);
   return data.data;
 }

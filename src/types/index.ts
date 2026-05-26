@@ -125,12 +125,26 @@ export interface CategoryOption {
   name: string;
 }
 
+export type StoreApprovalStatus = "pending" | "review" | "approved" | "rejected";
+
 export interface Boutique {
   id: string;
   name: string;
   location: string | null;
   rating: number | null;
   image: string | null;
+  // Jeweller onboarding fields
+  store_status: StoreApprovalStatus | null;
+  is_self_managed: boolean;
+  jeweller_user_id: string | null;
+  owner_name: string | null;
+  member_id: string | null;
+  is_onboarding_done: boolean;
+  contact_number: string | null;
+  products_count: number | null;
+  created_at?: string | null;
+  status?: string;
+  is_active?: boolean;
 }
 
 export type BoutiqueStatus = "active" | "inactive";
@@ -200,4 +214,6 @@ export interface UpdateBoutiquePayload {
   linked_product_ids?: string[];
   product_assignments?: Array<{ product_id: string; collection_slug: string }>;
   opening_hours: string | null;
+  store_status?: StoreApprovalStatus;
+  is_onboarding_done?: boolean;
 }

@@ -4,6 +4,7 @@ export const ROUTES = {
   products: "/products",
   collections: "/collections",
   boutiques: "/boutiques",
+  jewellerApprovals: "/jeweller-approvals",
   users: "/users",
   appointments: "/appointments",
   occasions: "/occasions",
