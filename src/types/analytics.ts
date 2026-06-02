@@ -25,22 +25,15 @@ export interface PlatformAnalytics {
   cards: {
     totalUsers: number;
     totalBoutiques: number;
+    approvedBoutiques: number;
+    pendingBoutiques: number;
     totalProducts: number;
     totalCollections: number;
-    totalOrders: number;
-    totalRevenue: number;
     totalAppointments: number;
-    activeUsersToday: number;
-  };
-  realtime: {
-    onlineUsers: number;
-    activeBoutiques: number;
-    pendingApprovals: number;
   };
   charts: {
-    revenueGrowth: AnalyticsSeriesPoint[];
     userGrowth: AnalyticsSeriesPoint[];
-    boutiqueRegistrations: AnalyticsSeriesPoint[];
+    boutiqueApprovalTrends: AnalyticsSeriesPoint[];
     productUploadTrends: AnalyticsSeriesPoint[];
     appointmentTrends: AnalyticsSeriesPoint[];
   };
@@ -51,9 +44,6 @@ export interface PlatformAnalytics {
       appointments: number;
       revenue: number;
     }>;
-    mostViewedProducts: RankedItem[];
-    mostSavedProducts: RankedItem[];
-    mostSearchedCategories: RankedItem[];
     recentActivities: Array<{
       id: string;
       action: string;
@@ -62,9 +52,7 @@ export interface PlatformAnalytics {
       createdAt: string;
     }>;
     latestRegisteredBoutiques: Array<Record<string, unknown>>;
-    platformHealth: Record<string, unknown>;
   };
-  aiInsightsReady: boolean;
 }
 
 export interface BoutiqueAnalytics {
@@ -101,30 +89,20 @@ export interface CustomerAnalytics {
   range: { from: string; to: string; preset: string };
   cards: {
     totalCustomers: number;
-    returningUsers: number;
     newUsers: number;
     wishlistActivity: number;
     searchTrends: number;
     recentlyViewedCount: number;
-    avgSessionDuration: number;
   };
   charts: {
     userActivityTimeline: AnalyticsSeriesPoint[];
     searchAnalytics: AnalyticsSeriesPoint[];
     wishlistGrowth: AnalyticsSeriesPoint[];
-    categoryInterestTrends: AnalyticsSeriesPoint[];
   };
   sections: {
     topSearchKeywords: RankedItem[];
     mostViewedCategories: RankedItem[];
-    mostPurchasedStyles: RankedItem[];
-    customerInterests: RankedItem[];
-    popularOccasions: RankedItem[];
-    popularRelationshipSections: RankedItem[];
-    mostActiveCities: RankedItem[];
-    recentlyViewedProducts: RankedItem[];
   };
-  aiInsightsReady: boolean;
 }
 
 export interface BoutiqueAnalyticsOption {

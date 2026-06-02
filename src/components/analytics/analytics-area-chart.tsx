@@ -7,14 +7,14 @@ import type { AnalyticsSeriesPoint } from "@/types/analytics";
 
 interface AnalyticsAreaChartProps {
   title: string;
-  data: AnalyticsSeriesPoint[];
+  data?: AnalyticsSeriesPoint[];
   valueFormatter?: (v: number) => string;
   emptyLabel?: string;
 }
 
 export function AnalyticsAreaChart({
   title,
-  data,
+  data = [],
   valueFormatter = (v) => String(v),
   emptyLabel = "No data for selected range",
 }: AnalyticsAreaChartProps) {
