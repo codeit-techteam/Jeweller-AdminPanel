@@ -217,3 +217,29 @@ export interface UpdateBoutiquePayload {
   store_status?: StoreApprovalStatus;
   is_onboarding_done?: boolean;
 }
+
+export type AppointmentStatus = "upcoming" | "completed" | "cancelled";
+
+export type AppointmentBadge = "upcoming" | "past" | "completed" | "cancelled";
+
+export interface AdminAppointment {
+  id: string;
+  userId: string | null;
+  boutiqueId: string | null;
+  boutiqueName: string;
+  boutiqueSlug: string | null;
+  date: string;
+  dateIso: string | null;
+  time: string;
+  status: AppointmentStatus;
+  badge: AppointmentBadge;
+  customerName: string | null;
+  customerPhone: string | null;
+  serviceRequested: string | null;
+  consultationType?: string;
+  notes: string | null;
+  userDisplayName: string | null;
+  userPhone: string | null;
+  startsAt: string | null;
+  createdAt: string | null;
+}
