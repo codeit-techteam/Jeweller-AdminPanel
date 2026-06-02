@@ -1,6 +1,6 @@
 "use client";
 
-import { CmsSectionManager } from "@/components/cms/cms-section-manager";
+import { CmsSectionManager } from "@/components/cms/cms-section-manager-lazy";
 import type { MenuCategoryRow } from "@/lib/api/services/cms";
 
 export default function MenuCategoriesPage() {

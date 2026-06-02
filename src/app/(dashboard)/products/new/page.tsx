@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ProductForm } from "@/components/forms/product-form";
+import { ProductForm } from "@/components/forms/product-form-lazy";
 import { Button } from "@/components/ui/button";
 
 export default function NewProductPage() {

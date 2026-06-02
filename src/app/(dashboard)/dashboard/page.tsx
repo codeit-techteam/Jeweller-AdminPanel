@@ -2,13 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
 import { AnalyticsSkeleton } from "@/components/analytics/analytics-skeleton";
-import { BoutiqueDashboard } from "@/components/analytics/boutique-dashboard";
-import { CustomerDashboard } from "@/components/analytics/customer-dashboard";
 import { DashboardSwitcher } from "@/components/analytics/dashboard-switcher";
 import { DateRangeFilter } from "@/components/analytics/date-range-filter";
 import { ExportToolbar } from "@/components/analytics/export-toolbar";
-import { PlatformDashboard } from "@/components/analytics/platform-dashboard";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { ErrorState } from "@/components/feedback/error-state";
 import { Store } from "lucide-react";
@@ -19,6 +17,30 @@ import {
   usePlatformAnalytics,
 } from "@/hooks/use-analytics";
 import type { AnalyticsPreset, DashboardLayer, DateRangeQuery } from "@/types/analytics";
+
+const PlatformDashboard = dynamic(
+  () =>
+    import("@/components/analytics/platform-dashboard").then((m) => ({
+      default: m.PlatformDashboard,
+    })),
+  { loading: () => <AnalyticsSkeleton /> },
+);
+
+const BoutiqueDashboard = dynamic(
+  () =>
+    import("@/components/analytics/boutique-dashboard").then((m) => ({
+      default: m.BoutiqueDashboard,
+    })),
+  { loading: () => <AnalyticsSkeleton /> },
+);
+
+const CustomerDashboard = dynamic(
+  () =>
+    import("@/components/analytics/customer-dashboard").then((m) => ({
+      default: m.CustomerDashboard,
+    })),
+  { loading: () => <AnalyticsSkeleton /> },
+);
 
 export default function DashboardPage() {
   const [layer, setLayer] = useState<DashboardLayer>("platform");

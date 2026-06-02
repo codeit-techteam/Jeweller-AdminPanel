@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { ProductForm } from "@/components/forms/product-form";
+import { ProductForm } from "@/components/forms/product-form-lazy";
 import { ErrorState } from "@/components/feedback/error-state";
 import { DashboardSkeleton } from "@/components/loaders/dashboard-skeleton";
 import { Button } from "@/components/ui/button";
