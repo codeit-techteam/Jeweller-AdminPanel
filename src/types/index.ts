@@ -127,6 +127,69 @@ export interface CategoryOption {
 
 export type StoreApprovalStatus = "pending" | "review" | "approved" | "rejected";
 
+export interface BusinessDocument {
+  id: string;
+  boutique_id: string;
+  type: string;
+  name: string;
+  file_url: string;
+  license_no: string | null;
+  status: string;
+  verified_at?: string | null;
+  created_at?: string | null;
+}
+
+export interface StoreReviewOwnerProfile {
+  id: string;
+  full_name: string | null;
+  email: string | null;
+  phone: string | null;
+  profile_image: string | null;
+}
+
+export interface StoreReviewDetails {
+  id: string;
+  name: string;
+  store_status: StoreApprovalStatus | null;
+  is_self_managed: boolean;
+  jeweller_user_id: string | null;
+  owner_name: string | null;
+  member_id: string | null;
+  store_tagline: string | null;
+  contact_number: string | null;
+  phone_number: string | null;
+  phone: string | null;
+  whatsapp: string | null;
+  whatsapp_number: string | null;
+  email: string | null;
+  address: string | null;
+  full_address: string | null;
+  location: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  description: string | null;
+  website_url: string | null;
+  instagram: string | null;
+  instagram_url: string | null;
+  opening_time: string | null;
+  closing_time: string | null;
+  opening_hours: string | null;
+  working_days: string[];
+  onboarding_step: number | null;
+  is_onboarding_done: boolean;
+  logo_url: string | null;
+  cover_image_url: string | null;
+  image: string | null;
+  banner_images: string[];
+  gallery_images: string[];
+  documents: BusinessDocument[];
+  ownerProfile: StoreReviewOwnerProfile | null;
+  created_at: string | null;
+  updated_at: string | null;
+  canReview: boolean;
+  products_count: number;
+}
+
 export interface Boutique {
   id: string;
   name: string;
@@ -139,6 +202,11 @@ export interface Boutique {
   jeweller_user_id: string | null;
   owner_name: string | null;
   member_id: string | null;
+  store_tagline?: string | null;
+  cover_image_url?: string | null;
+  address?: string | null;
+  full_address?: string | null;
+  onboarding_step?: number | null;
   is_onboarding_done: boolean;
   contact_number: string | null;
   products_count: number | null;

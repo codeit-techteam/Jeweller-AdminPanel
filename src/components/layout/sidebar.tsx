@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { sidebarNav } from "@/lib/constants/navigation";
 import { listBoutiques } from "@/lib/api/services/boutiques";
+import { isAwaitingAdminReview } from "@/lib/jeweller-documents";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/common/logo";
 
@@ -16,7 +17,9 @@ function useJewellerPendingCount() {
     staleTime: 20_000,
   });
   if (!data) return 0;
-  return data.filter((b) => b.is_self_managed && b.store_status === "review").length;
+  return data.filter(
+    (b) => b.is_self_managed && isAwaitingAdminReview(b.store_status),
+  ).length;
 }
 
 export function Sidebar() {
@@ -30,7 +33,9 @@ export function Sidebar() {
       </div>
       <nav className="space-y-1">
         {sidebarNav.map((item) => {
-          const active = pathname === item.href;
+          const active =
+            pathname === item.href ||
+            (item.href !== "/" && pathname.startsWith(`${item.href}/`));
           const Icon = item.icon;
           const badge =
             item.badgeKey === "jeweller_pending" && pendingCount > 0

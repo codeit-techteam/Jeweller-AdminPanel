@@ -5,6 +5,7 @@ export const ROUTES = {
   collections: "/collections",
   boutiques: "/boutiques",
   jewellerApprovals: "/jeweller-approvals",
+  storeReview: (id: string) => `/jeweller-approvals/${id}`,
   users: "/users",
   appointments: "/appointments",
   occasions: "/occasions",
