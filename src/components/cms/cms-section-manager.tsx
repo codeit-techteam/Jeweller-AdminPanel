@@ -210,8 +210,8 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
       </header>
 
       <Card className="overflow-x-auto p-0">
-        <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-slate-800 bg-slate-900">
+        <table className="admin-table min-w-[760px]">
+          <thead>
             <tr>
               <th className="w-12 px-3 py-3"></th>
               {listColumns.map((column) => (
@@ -234,7 +234,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
             {sortedItems.map((row, index) => (
               <tr
                 key={row.id}
-                className="border-b border-slate-800/80 hover:bg-slate-900/40"
+                className="border-b border-slate-200/80 hover:bg-slate-50"
               >
                 <td className="px-3 py-3 text-slate-500">
                   <GripVertical className="h-4 w-4" />
@@ -365,7 +365,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
                       <p className="mb-1 text-xs text-slate-500">{field.helper}</p>
                     ) : null}
                     <textarea
-                      className="min-h-[96px] w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                      className="min-h-[96px] w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                       placeholder={field.placeholder}
                       value={inputValue(value)}
                       onChange={(event) =>
@@ -470,7 +470,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
             })}
           </div>
 
-          <div className="rounded-md border border-slate-800 bg-slate-950/40 p-3">
+          <div className="rounded-md border border-slate-200 bg-white/40 p-3">
             <label className="flex items-center gap-2 text-sm text-slate-300">
               <input
                 type="checkbox"

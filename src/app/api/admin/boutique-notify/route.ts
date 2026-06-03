@@ -35,12 +35,18 @@ export async function POST(req: NextRequest) {
     auth: { persistSession: false },
   });
 
-  const { error } = await adminSupabase.from("notifications").insert({
-    user_id: jeweller_user_id,
-    title: "Store Review Feedback",
-    body: reason.trim(),
-    type: "approval",
-    data: { boutiqueId: boutique_id },
+  const { error } = await adminSupabase.rpc("deliver_notification", {
+    p_user_id: jeweller_user_id,
+    p_title: "Store Review Feedback",
+    p_message: reason.trim(),
+    p_type: "approval",
+    p_action_type: "boutique",
+    p_action_id: boutique_id,
+    p_metadata: {
+      boutiqueId: boutique_id,
+      source_event: "boutique_review_feedback",
+      route: "/(app)/boutique-profile",
+    },
   });
 
   if (error) {

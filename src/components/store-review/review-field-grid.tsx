@@ -29,9 +29,9 @@ export function ReviewField({
   value: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/50 px-4 py-3">
+    <div className="rounded-lg border border-slate-200 bg-white px-4 py-3">
       <p className="text-xs text-slate-500">{label}</p>
-      <div className="mt-1 text-sm text-slate-100">{value ?? "—"}</div>
+      <div className="mt-1 text-sm text-slate-900">{value ?? "—"}</div>
     </div>
   );
 }

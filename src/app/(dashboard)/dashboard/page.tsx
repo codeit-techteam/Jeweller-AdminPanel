@@ -7,6 +7,8 @@ import { AnalyticsSkeleton } from "@/components/analytics/analytics-skeleton";
 import { DashboardSwitcher } from "@/components/analytics/dashboard-switcher";
 import { DateRangeFilter } from "@/components/analytics/date-range-filter";
 import { ExportToolbar } from "@/components/analytics/export-toolbar";
+import { PageHeader } from "@/components/layout/page-header";
+import { Select } from "@/components/ui/select";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { ErrorState } from "@/components/feedback/error-state";
 import { Store } from "lucide-react";
@@ -78,20 +80,16 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-100">Admin Dashboard</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Real-time platform analytics with accurate, data-backed trends
-          </p>
-        </div>
-        <ExportToolbar layer={layer} query={dateQuery} />
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        title="Admin Dashboard"
+        subtitle="Real-time business intelligence and platform analytics."
+        actions={<ExportToolbar layer={layer} query={dateQuery} />}
+      />
 
       <DashboardSwitcher active={layer} onChange={setLayer} />
 
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-slate-900/40 p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="premium-card flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 lg:flex-row lg:items-center lg:justify-between">
         <DateRangeFilter
           preset={preset}
           from={customFrom}
@@ -104,10 +102,10 @@ export default function DashboardPage() {
           }}
         />
         {layer === "boutique" ? (
-          <select
+          <Select
             value={boutiqueId}
             onChange={(e) => setBoutiqueId(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-200"
+            className="min-w-[220px] lg:max-w-xs"
           >
             <option value="">Select boutique…</option>
             {(boutiquesList.data ?? []).map((b) => (
@@ -116,7 +114,7 @@ export default function DashboardPage() {
                 {b.location ? ` — ${b.location}` : ""}
               </option>
             ))}
-          </select>
+          </Select>
         ) : null}
       </div>
 

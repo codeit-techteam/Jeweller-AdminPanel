@@ -1,9 +1,11 @@
 "use client";
 
+import { Users } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/feedback/empty-state";
 import { ErrorState } from "@/components/feedback/error-state";
+import { PageHeader } from "@/components/layout/page-header";
 import { useUsers } from "@/hooks/use-users";
 
 function UsersTableSkeleton() {
@@ -30,28 +32,23 @@ export default function UsersPage() {
   }
 
   return (
-    <section className="space-y-4">
-      <div>
-        <h1 className="text-xl font-semibold">Users Management</h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Synced user profiles from Supabase `users_profile`.
-        </p>
-      </div>
+    <section className="space-y-8">
+      <PageHeader
+        title="Users Management"
+        subtitle="Synced user profiles from Supabase users_profile."
+      />
 
       {users.length === 0 ? (
-        <Card className="p-8 text-center">
-          <p className="text-base font-medium text-slate-200">No users found</p>
-          <p className="mt-2 text-sm text-slate-400">
-            New signups will appear here automatically.
-          </p>
-          <Button className="mt-4" variant="outline" onClick={() => usersQuery.refetch()}>
-            Refresh
-          </Button>
-        </Card>
+        <EmptyState
+          icon={Users}
+          title="No users found"
+          description="New signups will appear here automatically."
+          hint="Refresh to pull the latest profiles"
+        />
       ) : (
-        <Card className="overflow-x-auto p-0">
-          <table className="w-full min-w-[900px] text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-900">
+        <Card className="overflow-hidden p-0">
+          <table className="admin-table min-w-[900px]">
+            <thead>
               <tr>
                 <th className="px-4 py-3 font-medium text-slate-300">Profile</th>
                 <th className="px-4 py-3 font-medium text-slate-300">Name</th>
@@ -62,8 +59,8 @@ export default function UsersPage() {
             </thead>
             <tbody>
               {users.map((user) => (
-                <tr key={user.id} className="border-b border-slate-800/80 align-middle">
-                  <td className="px-4 py-3">
+                <tr key={user.id} className="align-middle">
+                  <td>
                     {user.profile_image ? (
                       <img src={user.profile_image} alt={user.name} className="h-10 w-10 rounded-full object-cover" />
                     ) : (
@@ -72,12 +69,12 @@ export default function UsersPage() {
                       </div>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-slate-100">{user.name}</td>
-                  <td className="px-4 py-3 text-slate-300">{user.phone ?? "-"}</td>
-                  <td className="px-4 py-3 text-slate-300">
+                  <td>{user.name}</td>
+                  <td>{user.phone ?? "-"}</td>
+                  <td>
                     {user.created_at ? new Date(user.created_at).toLocaleString() : "-"}
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-500">{user.id}</td>
+                  <td className="font-mono text-xs text-slate-500">{user.id}</td>
                 </tr>
               ))}
             </tbody>

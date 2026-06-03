@@ -453,7 +453,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
     discountPctWatch != null &&
     Number.isFinite(Number(discountPctWatch)) &&
     Number(discountPctWatch) > 0 ? (
-      <p className="text-xs text-amber-200/90">
+      <p className="text-xs text-blue-700/90">
         On the app shoppers will see:{" "}
         <span className="font-semibold">
           {Number(discountPctWatch)}% OFF on Making Charges
@@ -474,7 +474,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         <div>
           <label className="mb-1 block text-sm text-slate-300">Description</label>
           <textarea
-            className="min-h-24 w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            className="min-h-24 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             placeholder="Description"
             {...register("description")}
           />
@@ -492,7 +492,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
           <div>
             <label className="mb-1 block text-sm text-slate-300">Status</label>
             <select
-              className="h-10 w-full rounded-md border border-slate-700 bg-slate-900 px-3 text-sm text-slate-100"
+              className="h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900"
               {...register("status")}
             >
               <option value="active">Active</option>
@@ -511,7 +511,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
           <div>
             <label className="mb-1 block text-sm text-slate-300">Category</label>
             <select
-              className="h-10 w-full rounded-md border border-slate-700 bg-slate-900 px-3 text-sm text-slate-100"
+              className="h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900"
               {...register("category_id")}
             >
               <option value="">Select category</option>
@@ -535,7 +535,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
               Boutique (primary)
             </label>
             <select
-              className="h-10 w-full rounded-md border border-slate-700 bg-slate-900 px-3 text-sm text-slate-100"
+              className="h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900"
               {...register("boutique_id")}
             >
               <option value="">Select boutique</option>
@@ -554,7 +554,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         </div>
       </section>
 
-      <section className="space-y-3 rounded-lg border border-slate-800 bg-slate-950/60 p-4">
+      <section className="space-y-3 rounded-lg border border-slate-200 bg-white/60 p-4">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
           Size Manager
         </h3>
@@ -566,11 +566,11 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
           {sizes.map((s, index) => (
             <div
               key={`${s}-${index}`}
-              className="group flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-950/30 px-2 py-1"
+              className="group flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-1"
             >
               <button
                 type="button"
-                className="px-2 text-xs font-semibold text-amber-100"
+                className="px-2 text-xs font-semibold text-blue-700"
                 aria-label={`Move ${s} left`}
                 onClick={() =>
                   index > 0 &&
@@ -586,10 +586,10 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
               >
                 ‹
               </button>
-              <span className="text-sm text-amber-50">{s}</span>
+              <span className="text-sm text-blue-800">{s}</span>
               <button
                 type="button"
-                className="px-2 text-xs font-semibold text-amber-100"
+                className="px-2 text-xs font-semibold text-blue-700"
                 aria-label={`Move ${s} right`}
                 onClick={() =>
                   index < sizes.length - 1 &&
@@ -636,7 +636,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         </div>
       </section>
 
-      <section className="space-y-3 rounded-lg border border-slate-800 bg-slate-950/60 p-4">
+      <section className="space-y-3 rounded-lg border border-slate-200 bg-white/60 p-4">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
           Metal Options
         </h3>
@@ -648,8 +648,8 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
               onClick={() => toggleMetal(m)}
               className={
                 selectedMetals.has(m)
-                  ? "rounded-full border border-amber-400 bg-amber-500/20 px-4 py-2 text-sm font-semibold text-amber-50"
-                  : "rounded-full border border-slate-600 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-400"
+                  ? "rounded-full border border-blue-400 bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-800"
+                  : "rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-500"
               }
             >
               {selectedMetals.has(m) ? "✓ " : ""}
@@ -660,14 +660,14 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
       </section>
 
       <section className="grid gap-6 md:grid-cols-2">
-        <div className="space-y-3 rounded-lg border border-slate-800 bg-slate-950/40 p-4">
+        <div className="space-y-3 rounded-lg border border-slate-200 bg-white/40 p-4">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
             Discount %
           </h3>
           <Input type="number" step="0.1" min={0} max={100} {...register("discount_percentage")} />
           {discountPreview}
         </div>
-        <div className="space-y-3 rounded-lg border border-slate-800 bg-slate-950/40 p-4">
+        <div className="space-y-3 rounded-lg border border-slate-200 bg-white/40 p-4">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
             Ratings
           </h3>
@@ -678,7 +678,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-lg border border-slate-800 bg-slate-950/40 p-4">
+      <section className="space-y-4 rounded-lg border border-slate-200 bg-white/40 p-4">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
           Specifications
         </h3>
@@ -743,7 +743,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-lg border border-slate-800 bg-slate-950/40 p-4">
+      <section className="space-y-4 rounded-lg border border-slate-200 bg-white/40 p-4">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
           Price Break-up (₹)
         </h3>
@@ -824,7 +824,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             large)
           </label>
           <label
-            className="block cursor-pointer rounded-md border border-dashed border-slate-700 p-4 text-center text-sm text-slate-300 hover:bg-slate-800/50"
+            className="block cursor-pointer rounded-md border border-dashed border-slate-200 p-4 text-center text-sm text-slate-300 hover:bg-slate-800/50"
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => {
               event.preventDefault();
@@ -860,7 +860,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
                   reorderImages(dragFrom, index);
                   setDragFrom(null);
                 }}
-                className="space-y-2 rounded-lg border border-slate-700 bg-slate-900/70 p-3"
+                className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3"
               >
                 <div className="flex items-start gap-3">
                   <GripVertical className="mt-8 h-5 w-5 shrink-0 cursor-grab text-slate-600" aria-hidden />
@@ -882,7 +882,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
                       onClick={() => setPrimaryImageUrl(url)}
                       className={`absolute right-2 top-2 rounded-full bg-black/50 p-1.5 ${
                         primaryImageUrl === url
-                          ? "text-amber-400"
+                          ? "text-blue-600"
                           : "text-white/70"
                       }`}
                       title="Primary"
@@ -890,7 +890,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
                       <Star
                         size={18}
                         className={
-                          primaryImageUrl === url ? "fill-amber-400" : ""
+                          primaryImageUrl === url ? "fill-blue-500" : ""
                         }
                       />
                     </button>
@@ -952,7 +952,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             Video Upload (MP4)
           </label>
           <label
-            className="block cursor-pointer rounded-md border border-dashed border-slate-700 p-4 text-center text-sm text-slate-300 hover:bg-slate-800/50"
+            className="block cursor-pointer rounded-md border border-dashed border-slate-200 p-4 text-center text-sm text-slate-300 hover:bg-slate-800/50"
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => {
               event.preventDefault();
@@ -997,7 +997,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         </div>
         <Input placeholder="Video URL" {...register("video_url")} />
         {videoUrl ? (
-          <div className="space-y-3 rounded-lg border border-slate-700 p-3">
+          <div className="space-y-3 rounded-lg border border-slate-200 p-3">
             <p className="text-xs text-slate-400">Video preview</p>
             <video
               className="h-48 w-full rounded-md bg-black object-contain"

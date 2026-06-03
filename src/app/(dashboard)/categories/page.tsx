@@ -15,23 +15,34 @@ export default function CategoriesPage() {
         { key: "slug", label: "Slug", helper: "Auto-generated when blank" },
         { key: "subtitle", label: "Subtitle", placeholder: "Optional tagline" },
         { key: "description", label: "Description", type: "textarea" },
-        { key: "image", label: "Category image", type: "image", imageFolder: "categories" },
+        {
+          key: "image",
+          label: "Category image",
+          type: "image",
+          imageFolder: "categories",
+          helper:
+            "Square hero for Collections and Home. Shown on the app when no custom upload is set.",
+        },
       ]}
       listColumns={[
         {
           key: "image",
-          header: "Image",
-          render: (row) =>
-            row.image ? (
+          header: "Preview",
+          render: (row) => {
+            const src = row.category_image_url ?? row.image;
+            return src ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={row.image}
+                src={src}
                 alt={row.name}
-                className="h-12 w-12 rounded-md object-cover"
+                className="h-14 w-14 rounded-lg object-cover ring-1 ring-slate-700"
               />
             ) : (
-              <div className="h-12 w-12 rounded-md bg-slate-800" />
-            ),
+              <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-slate-800 text-[10px] text-slate-500">
+                No image
+              </div>
+            );
+          },
         },
         { key: "name", header: "Name" },
         { key: "subtitle", header: "Subtitle" },

@@ -78,7 +78,7 @@ export default function ProductDetailsPage() {
                 <img
                   key={url}
                   alt={product.name}
-                  className="h-36 w-full rounded-md border border-slate-700 object-cover"
+                  className="h-36 w-full rounded-md border border-slate-200 object-cover"
                   src={url}
                 />
               ))}

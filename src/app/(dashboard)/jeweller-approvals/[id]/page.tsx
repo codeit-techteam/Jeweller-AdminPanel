@@ -36,7 +36,7 @@ import type { StoreApprovalStatus, StoreReviewDetails } from "@/types";
 function StatusBadge({ status }: { status: StoreApprovalStatus | null }) {
   if (status === "review") {
     return (
-      <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-400">
+      <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-600">
         Pending Review
       </span>
     );
@@ -137,9 +137,9 @@ function RejectDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
-      <Card className="w-full max-w-md space-y-4 border-slate-700">
-        <h4 className="text-lg font-semibold text-slate-100">Reject Store</h4>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/70 p-4">
+      <Card className="w-full max-w-md space-y-4 border-slate-200">
+        <h4 className="text-lg font-semibold text-slate-900">Reject Store</h4>
         <p className="text-sm text-slate-400">
           <span className="font-medium text-slate-200">{store.name}</span> — provide a reason
           that will be sent to the jeweller.
@@ -149,7 +149,7 @@ function RejectDialog({
           onChange={(e) => setReason(e.target.value)}
           rows={4}
           placeholder="e.g. GST certificate is not clearly readable. Please re-upload a high-quality scan."
-          className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500"
+          className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500"
         />
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={onClose} disabled={isSubmitting}>
@@ -263,15 +263,15 @@ export default function StoreReviewPage() {
         <div className="space-y-2">
           <Link
             href={ROUTES.jewellerApprovals}
-            className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-amber-400"
+            className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-blue-600"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to approvals
           </Link>
           <div className="flex flex-wrap items-center gap-3">
-            <ShieldCheck className="h-7 w-7 text-amber-400" />
+            <ShieldCheck className="h-7 w-7 text-blue-600" />
             <div>
-              <h1 className="text-xl font-semibold text-slate-100">{store.name}</h1>
+              <h1 className="text-xl font-semibold text-slate-900">{store.name}</h1>
               <p className="text-sm text-slate-400">
                 {store.member_id ? `Member ID: ${store.member_id}` : `ID: ${store.id}`}
               </p>
@@ -287,7 +287,7 @@ export default function StoreReviewPage() {
       </div>
 
       {store.store_status === "pending" ? (
-        <Card className="border-slate-700 bg-slate-900/80 p-4">
+        <Card className="border-slate-200 bg-slate-50 p-4">
           <p className="text-sm text-slate-300">
             This store is still in onboarding and has not been launched yet. It will appear for
             admin review only after the jeweller adds at least {MIN_PRODUCTS_FOR_LAUNCH} products
@@ -303,7 +303,7 @@ export default function StoreReviewPage() {
 
       {/* Verification assets */}
       <Card className="space-y-4 p-5">
-        <h2 className="text-base font-semibold text-slate-100">Verification assets</h2>
+        <h2 className="text-base font-semibold text-slate-900">Verification assets</h2>
         <div className="grid gap-4 md:grid-cols-2">
           {store.logo_url ? (
             <AssetPreview url={store.logo_url} label="Store logo" aspect="square" />
@@ -448,7 +448,7 @@ export default function StoreReviewPage() {
 
       {/* Sticky actions */}
       {canReview ? (
-        <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800 bg-slate-950/95 px-4 py-4 backdrop-blur lg:left-72">
+        <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-4 backdrop-blur lg:left-72">
           <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-slate-500">
               Review all information and documents before approving. Approving makes the store live
@@ -475,10 +475,10 @@ export default function StoreReviewPage() {
           </div>
         </div>
       ) : (
-        <Card className="border-slate-700 p-4">
+        <Card className="border-slate-200 p-4">
           <p className="text-sm text-slate-400">
             This store has already been {store.store_status}.{" "}
-            <Link href={`/boutiques/${store.id}`} className="text-amber-400 hover:underline">
+            <Link href={`/boutiques/${store.id}`} className="text-blue-600 hover:underline">
               Open full boutique editor
             </Link>
           </p>

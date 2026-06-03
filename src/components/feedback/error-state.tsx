@@ -8,11 +8,11 @@ interface ErrorStateProps {
 
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
-    <div className="flex min-h-40 flex-col items-center justify-center gap-3 rounded-xl border border-red-500/20 bg-red-500/10 p-6 text-red-300">
-      <div className="flex items-center">
-        <AlertTriangle className="mr-2 h-4 w-4" />
-        {message}
+    <div className="flex min-h-44 flex-col items-center justify-center gap-4 rounded-xl border border-red-200 bg-red-50 p-8 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-red-200 bg-white">
+        <AlertTriangle className="h-5 w-5 text-red-600" />
       </div>
+      <p className="text-sm text-red-800">{message}</p>
       {onRetry ? (
         <Button variant="outline" size="sm" onClick={onRetry}>
           Retry

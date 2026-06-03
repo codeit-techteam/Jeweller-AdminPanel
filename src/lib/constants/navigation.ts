@@ -1,7 +1,10 @@
 import {
+  Bell,
   Building2,
   CalendarClock,
   Gift,
+  Headphones,
+  MessageCircle,
   HeartHandshake,
   LayoutDashboard,
   Menu as MenuIcon,
@@ -48,5 +51,12 @@ export const sidebarNav: NavItem[] = [
     badgeKey: "jeweller_pending",
   },
   { title: "Users", href: ROUTES.users, icon: Users },
+  { title: "Notification Management", href: ROUTES.notifications, icon: Bell },
   { title: "Appointments", href: ROUTES.appointments, icon: CalendarClock },
+  { title: "Support Center", href: ROUTES.supportCenter, icon: MessageCircle },
+  {
+    title: "Callback Requests",
+    href: ROUTES.supportCallbackRequests,
+    icon: Headphones,
+  },
 ];

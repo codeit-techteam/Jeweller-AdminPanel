@@ -34,9 +34,10 @@ interface DashboardSwitcherProps {
 export function DashboardSwitcher({ active, onChange }: DashboardSwitcherProps) {
   return (
     <motion.div
-      className="grid gap-3 md:grid-cols-3"
+      className="grid gap-4 md:grid-cols-3"
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
     >
       {TABS.map((tab) => {
         const Icon = tab.icon;
@@ -47,26 +48,32 @@ export function DashboardSwitcher({ active, onChange }: DashboardSwitcherProps) 
             type="button"
             onClick={() => onChange(tab.id)}
             className={cn(
-              "relative overflow-hidden rounded-xl border p-4 text-left transition",
+              "premium-card-hover relative overflow-hidden rounded-xl border p-5 text-left transition-all duration-200",
               isActive
-                ? "border-amber-500/50 bg-gradient-to-br from-amber-500/15 via-slate-900/90 to-slate-900/70 shadow-lg shadow-amber-500/10"
-                : "border-slate-800 bg-slate-900/50 hover:border-slate-700",
+                ? "border-blue-400 bg-gradient-to-br from-blue-50 to-white shadow-md shadow-blue-100"
+                : "border-slate-200 bg-white hover:border-blue-200",
             )}
           >
             {isActive ? (
               <motion.div
                 layoutId="dashboard-tab-glow"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500 to-transparent"
               />
             ) : null}
-            <motion.div
-              animate={{ scale: isActive ? 1.05 : 1 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            <div
+              className={cn(
+                "mb-3 inline-flex rounded-xl border p-2.5 transition-transform duration-200",
+                isActive
+                  ? "border-blue-200 bg-blue-100 scale-105"
+                  : "border-slate-100 bg-slate-50",
+              )}
             >
-              <Icon className={cn("mb-2 h-5 w-5", isActive ? "text-amber-400" : "text-slate-500")} />
-            </motion.div>
-            <p className={cn("font-semibold", isActive ? "text-amber-100" : "text-slate-200")}>{tab.label}</p>
-            <p className="mt-1 text-xs text-slate-500">{tab.description}</p>
+              <Icon className={cn("h-5 w-5", isActive ? "text-blue-600" : "text-slate-400")} />
+            </div>
+            <p className={cn("font-semibold", isActive ? "text-blue-800" : "text-slate-800")}>
+              {tab.label}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">{tab.description}</p>
           </button>
         );
       })}

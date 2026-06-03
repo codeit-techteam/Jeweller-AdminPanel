@@ -1,6 +1,6 @@
 # Admin Panel (Next.js 15)
 
-Enterprise-grade admin dashboard for Jewellery Marketplace.
+Enterprise-grade admin dashboard for GehnaHub.
 
 ## Tech Stack
 

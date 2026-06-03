@@ -286,6 +286,85 @@ export interface UpdateBoutiquePayload {
   is_onboarding_done?: boolean;
 }
 
+export type CallbackRequestStatus =
+  | "pending"
+  | "assigned"
+  | "in_progress"
+  | "completed"
+  | "closed";
+
+export type CallbackTimeSlot = "morning" | "afternoon" | "evening";
+
+export interface AdminCallbackRequest {
+  id: string;
+  referenceId: string;
+  customerId: string | null;
+  customerName: string | null;
+  mobileNumber: string;
+  preferredTimeSlot: CallbackTimeSlot;
+  requirement: string;
+  status: CallbackRequestStatus;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+
+export type SupportConversationStatus =
+  | "open"
+  | "assigned"
+  | "in_progress"
+  | "waiting_for_customer"
+  | "resolved"
+  | "closed";
+
+export interface SupportAgent {
+  id: string;
+  name: string;
+  email: string | null;
+  status: "online" | "away" | "offline";
+  department: string;
+}
+
+export interface AdminSupportConversation {
+  id: string;
+  customerId: string;
+  customerName: string | null;
+  ticketNumber: string;
+  status: SupportConversationStatus;
+  assignedAgentId: string | null;
+  assignedAgent: SupportAgent | null;
+  lastMessage: string | null;
+  lastMessageAt: string | null;
+  internalNotes: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminSupportMessage {
+  id: string;
+  conversationId: string;
+  senderType: "customer" | "agent" | "system";
+  senderId: string | null;
+  message: string;
+  messageType: string;
+  attachmentUrl: string | null;
+  metadata: Record<string, unknown>;
+  deliveryStatus: "sent" | "delivered" | "read";
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface SupportDashboardStats {
+  openTickets: number;
+  pendingReplies: number;
+  resolvedTickets: number;
+  averageResponseMinutes: number;
+}
+
+export interface AdminSupportConversationDetail {
+  conversation: AdminSupportConversation;
+  messages: AdminSupportMessage[];
+}
+
 export type AppointmentStatus = "upcoming" | "completed" | "cancelled";
 
 export type AppointmentBadge = "upcoming" | "past" | "completed" | "cancelled";

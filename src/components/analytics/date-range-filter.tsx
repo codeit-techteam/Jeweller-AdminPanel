@@ -6,8 +6,8 @@ import type { AnalyticsPreset } from "@/types/analytics";
 
 const PRESETS: { id: AnalyticsPreset; label: string }[] = [
   { id: "today", label: "Today" },
-  { id: "7d", label: "Last 7 Days" },
-  { id: "30d", label: "Last 30 Days" },
+  { id: "7d", label: "7 Days" },
+  { id: "30d", label: "30 Days" },
   { id: "custom", label: "Custom" },
 ];
 
@@ -34,10 +34,8 @@ export function DateRangeFilter({
           type="button"
           onClick={() => onPresetChange(p.id)}
           className={cn(
-            "rounded-lg border px-3 py-1.5 text-xs font-medium transition",
-            preset === p.id
-              ? "border-amber-500/50 bg-amber-500/15 text-amber-200"
-              : "border-slate-700 text-slate-400 hover:border-slate-600 hover:text-slate-200",
+            "pill-filter",
+            preset === p.id ? "pill-filter-active" : "text-slate-400 hover:text-slate-200",
           )}
         >
           {p.label}
@@ -47,20 +45,25 @@ export function DateRangeFilter({
         <motion.div
           initial={{ opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.2 }}
           className="flex flex-wrap items-center gap-2"
         >
           <input
             type="date"
             value={from?.slice(0, 10) ?? ""}
-            onChange={(e) => onCustomChange(new Date(e.target.value).toISOString(), to ?? new Date().toISOString())}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200"
+            onChange={(e) =>
+              onCustomChange(new Date(e.target.value).toISOString(), to ?? new Date().toISOString())
+            }
+            className="focus-gold rounded-lg border border-white/[0.08] bg-[#071B3B]/60 px-2 py-1.5 text-xs text-slate-200"
           />
-          <span className="text-slate-500">→</span>
+          <span className="text-slate-600">→</span>
           <input
             type="date"
             value={to?.slice(0, 10) ?? ""}
-            onChange={(e) => onCustomChange(from ?? new Date().toISOString(), new Date(e.target.value).toISOString())}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200"
+            onChange={(e) =>
+              onCustomChange(from ?? new Date().toISOString(), new Date(e.target.value).toISOString())
+            }
+            className="focus-gold rounded-lg border border-white/[0.08] bg-[#071B3B]/60 px-2 py-1.5 text-xs text-slate-200"
           />
         </motion.div>
       ) : null}

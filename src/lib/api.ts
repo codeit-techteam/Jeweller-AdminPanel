@@ -68,7 +68,8 @@ api.interceptors.response.use(
           : error.message);
 
     if (typeof window !== "undefined") {
-      console.error("[api:error]", {
+      // Use warn so Next.js dev overlay does not treat API failures as a console error.
+      console.warn("[api:error]", {
         status,
         code: error.code,
         url: error.config?.url,

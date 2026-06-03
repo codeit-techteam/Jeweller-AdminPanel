@@ -396,16 +396,16 @@ export default function BoutiqueDetailsPage() {
 
   return (
     <section className="space-y-6">
-      <Card className="relative overflow-hidden border-slate-700 p-0">
+      <Card className="relative overflow-hidden border-slate-200 p-0">
         {watchedImage ? (
           <img src={watchedImage} alt={form.watch("name")} className="h-64 w-full object-cover opacity-40" />
         ) : (
           <div className="h-64 w-full bg-linear-to-r from-slate-800 via-slate-900 to-slate-800" />
         )}
-        <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/65 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-900/80 via-slate-900/40 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-6 md:flex-row md:items-end md:justify-between">
           <div className="flex items-center gap-4">
-            <div className="h-20 w-20 overflow-hidden rounded-xl border border-slate-600 bg-slate-900">
+            <div className="h-20 w-20 overflow-hidden rounded-xl border border-slate-600 bg-white">
               {watchedImage ? (
                 <img src={watchedImage} alt={form.watch("name")} className="h-full w-full object-cover" />
               ) : (
@@ -420,7 +420,7 @@ export default function BoutiqueDetailsPage() {
                   {watchedStatus === "active" ? "Active" : "Inactive"}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Star className="h-4 w-4 text-amber-400" />
+                  <Star className="h-4 w-4 text-blue-600" />
                   {Number(watchedRating).toFixed(1)}
                 </span>
                 <span className="inline-flex items-center gap-1">
@@ -430,7 +430,7 @@ export default function BoutiqueDetailsPage() {
               </div>
             </div>
           </div>
-          <div className="rounded-lg border border-slate-700 bg-slate-900/80 px-4 py-2 text-xs text-slate-300">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-300">
             <p>Created: {createdAt}</p>
             <p>Last Updated: {updatedAt}</p>
           </div>
@@ -440,7 +440,7 @@ export default function BoutiqueDetailsPage() {
       <form className="grid gap-6 lg:grid-cols-3" onSubmit={onSubmit}>
         <Card className="space-y-5 lg:col-span-2">
           <div>
-            <h2 className="text-lg font-semibold text-slate-100">Boutique Information</h2>
+            <h2 className="text-lg font-semibold text-slate-900">Boutique Information</h2>
             <p className="mt-1 text-sm text-slate-400">Edit details and keep customer experience in sync.</p>
           </div>
 
@@ -456,7 +456,7 @@ export default function BoutiqueDetailsPage() {
               <textarea
                 {...form.register("description")}
                 rows={4}
-                className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Describe boutique experience, assortment, and style."
               />
             </div>
@@ -561,7 +561,7 @@ export default function BoutiqueDetailsPage() {
 
             <div className="space-y-2 md:col-span-2">
               <label className="text-sm text-slate-300">Working Days</label>
-              <div className="flex flex-wrap gap-3 rounded-md border border-slate-700 p-3">
+              <div className="flex flex-wrap gap-3 rounded-md border border-slate-200 p-3">
                 {["monday","tuesday","wednesday","thursday","friday","saturday","sunday"].map((day) => {
                   const selected = form.watch("working_days");
                   const isChecked = selected.includes(day);
@@ -593,7 +593,7 @@ export default function BoutiqueDetailsPage() {
                   const values = Array.from(event.target.selectedOptions).map((option) => option.value);
                   form.setValue("linked_product_ids", values, { shouldDirty: true });
                 }}
-                className="h-36 w-full rounded-md border border-slate-700 bg-slate-900 px-3 text-sm text-slate-100"
+                className="h-36 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900"
               >
                 {(productsQuery.data ?? []).map((product) => (
                   <option key={product.id} value={product.id}>
@@ -608,7 +608,7 @@ export default function BoutiqueDetailsPage() {
               <label className="text-sm text-slate-300">Status</label>
               <select
                 {...form.register("status")}
-                className="h-10 w-full rounded-md border border-slate-700 bg-slate-900 px-3 text-sm text-slate-100"
+                className="h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900"
               >
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
@@ -637,10 +637,10 @@ export default function BoutiqueDetailsPage() {
         </Card>
 
         <Card className="space-y-4">
-          <h3 className="text-base font-semibold text-slate-100">Media Management</h3>
-          <div className="rounded-lg border border-slate-700 p-3">
+          <h3 className="text-base font-semibold text-slate-900">Media Management</h3>
+          <div className="rounded-lg border border-slate-200 p-3">
             <p className="mb-2 text-sm font-medium text-slate-200">Cover Image</p>
-            <div className="overflow-hidden rounded-lg border border-slate-700 bg-slate-950">
+            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
               {watchedImage ? (
                 <img src={watchedImage} alt="Cover Preview" className="h-36 w-full object-cover" />
               ) : (
@@ -665,9 +665,9 @@ export default function BoutiqueDetailsPage() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-slate-700 p-3">
+          <div className="rounded-lg border border-slate-200 p-3">
             <p className="mb-2 text-sm font-medium text-slate-200">Logo Image</p>
-            <div className="overflow-hidden rounded-lg border border-slate-700 bg-slate-950">
+            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
               {watchedLogo ? (
                 <img src={watchedLogo} alt="Logo Preview" className="h-24 w-24 object-cover" />
               ) : (
@@ -688,7 +688,7 @@ export default function BoutiqueDetailsPage() {
             <p className="mt-1 text-xs text-slate-500">Recommended ratio: 1:1</p>
           </div>
 
-          <div className="rounded-lg border border-slate-700 p-3">
+          <div className="rounded-lg border border-slate-200 p-3">
             <p className="mb-2 text-sm font-medium text-slate-200">Gallery Images ({watchedBannerImages.length}/10)</p>
             <label className="block">
               <span className="mb-2 block text-xs text-slate-400">Add gallery image</span>
@@ -704,7 +704,7 @@ export default function BoutiqueDetailsPage() {
           </div>
           <div className="space-y-2">
             {watchedBannerImages.map((url, index) => (
-              <div key={`${url}-${index}`} className="flex items-center gap-2 rounded-md border border-slate-700 p-2">
+              <div key={`${url}-${index}`} className="flex items-center gap-2 rounded-md border border-slate-200 p-2">
                 <img src={url} alt={`Gallery ${index + 1}`} className="h-12 w-12 rounded object-cover" />
                 <div className="min-w-0 flex-1 text-xs text-slate-300">
                   Image {index + 1}
@@ -757,7 +757,7 @@ export default function BoutiqueDetailsPage() {
             ))}
           </div>
           {isUploading ? (
-            <p className="text-xs text-amber-300">
+            <p className="text-xs text-blue-600">
               {galleryUploadPct != null ? `Gallery upload: ${galleryUploadPct}%` : "Uploading media…"}
             </p>
           ) : null}
@@ -790,9 +790,9 @@ export default function BoutiqueDetailsPage() {
       </form>
 
       {showDeleteConfirm ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
-          <Card className="w-full max-w-md space-y-3 border-slate-700">
-            <h4 className="text-lg font-semibold text-slate-100">Delete boutique?</h4>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/70 p-4">
+          <Card className="w-full max-w-md space-y-3 border-slate-200">
+            <h4 className="text-lg font-semibold text-slate-900">Delete boutique?</h4>
             <p className="text-sm text-slate-400">
               This performs a soft delete and marks boutique inactive. It can be restored from database later.
             </p>

@@ -47,6 +47,7 @@ export interface CollectionRow extends CmsBase {
 
 export interface CategoryRow extends CmsBase {
   name: string;
+  category_image_url?: string | null;
 }
 
 export interface MenuCategoryRow extends CmsBase {

@@ -12,6 +12,10 @@ export function QueryProvider({ children }: { children: ReactNode }) {
             staleTime: 60_000,
             retry: 1,
             refetchOnWindowFocus: false,
+            throwOnError: false,
+          },
+          mutations: {
+            throwOnError: false,
           },
         },
       }),

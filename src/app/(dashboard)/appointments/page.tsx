@@ -45,7 +45,7 @@ function StatusBadge({ status, badge }: { status: AppointmentStatus; badge: stri
     );
   }
   return (
-    <span className="inline-flex rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-400">
+    <span className="inline-flex rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-600">
       Upcoming
     </span>
   );
@@ -55,7 +55,7 @@ function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <Card className="p-4">
       <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-slate-100">{value}</p>
+      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
     </Card>
   );
 }
@@ -214,7 +214,7 @@ export default function AppointmentsPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-xl font-semibold">
-            <CalendarClock className="h-5 w-5 text-amber-400" />
+            <CalendarClock className="h-5 w-5 text-blue-600" />
             Appointments Management
           </h1>
           <p className="mt-2 text-sm text-slate-400">
@@ -253,7 +253,7 @@ export default function AppointmentsPage() {
               }}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                 statusFilter === tab.id
-                  ? "bg-amber-500/20 text-amber-300"
+                  ? "bg-blue-100 text-blue-600"
                   : "bg-slate-800 text-slate-400 hover:text-slate-200"
               }`}
             >
@@ -273,7 +273,7 @@ export default function AppointmentsPage() {
             />
           </div>
           <select
-            className="h-10 rounded-lg border border-slate-700 bg-slate-900 px-3 text-sm text-slate-200"
+            className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-200"
             value={boutiqueFilter}
             onChange={(e) => {
               setBoutiqueFilter(e.target.value);
@@ -302,8 +302,8 @@ export default function AppointmentsPage() {
       ) : (
         <div className="space-y-3">
         <Card className="overflow-x-auto p-0">
-          <table className="w-full min-w-[960px] text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-900">
+          <table className="admin-table min-w-[960px]">
+            <thead>
               <tr>
                 <th className="px-4 py-3 font-medium text-slate-300">Customer</th>
                 <th className="px-4 py-3 font-medium text-slate-300">Phone</th>
@@ -325,11 +325,11 @@ export default function AppointmentsPage() {
                 const bookedAt = formatBookedAtIst(row.createdAt);
 
                 return (
-                  <tr key={row.id} className="border-b border-slate-800/80 align-middle">
-                    <td className="px-4 py-3 font-medium text-slate-100">{displayName}</td>
+                  <tr key={row.id} className="border-b border-slate-200/80 align-middle">
+                    <td className="px-4 py-3 font-medium text-slate-900">{displayName}</td>
                     <td className="px-4 py-3 text-slate-300">{displayPhone}</td>
                     <td className="px-4 py-3">
-                      <p className="text-slate-100">{row.boutiqueName}</p>
+                      <p className="text-slate-900">{row.boutiqueName}</p>
                       {row.boutiqueSlug ? (
                         <p className="text-xs text-slate-500">{row.boutiqueSlug}</p>
                       ) : null}

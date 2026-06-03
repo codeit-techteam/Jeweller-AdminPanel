@@ -51,7 +51,7 @@ export function CmsImageUpload({
       ) : null}
       <div className="flex items-start gap-3">
         {value ? (
-          <div className="relative h-24 w-24 overflow-hidden rounded-md border border-slate-700">
+          <div className="relative h-24 w-24 overflow-hidden rounded-md border border-slate-200">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               alt={label}
@@ -63,13 +63,13 @@ export function CmsImageUpload({
             />
           </div>
         ) : (
-          <div className="flex h-24 w-24 items-center justify-center rounded-md border border-dashed border-slate-700 text-xs text-slate-500">
+          <div className="flex h-24 w-24 items-center justify-center rounded-md border border-dashed border-slate-200 text-xs text-slate-500">
             No image
           </div>
         )}
         <div className="flex-1 space-y-2">
           <label
-            className="block cursor-pointer rounded-md border border-dashed border-slate-700 p-3 text-center text-sm text-slate-300 hover:bg-slate-800/50"
+            className="block cursor-pointer rounded-md border border-dashed border-slate-200 p-3 text-center text-sm text-slate-300 hover:bg-slate-800/50"
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => {
               event.preventDefault();

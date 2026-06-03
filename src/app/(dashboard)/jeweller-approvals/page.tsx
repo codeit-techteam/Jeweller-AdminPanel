@@ -18,7 +18,7 @@ type TabFilter = "review" | "approved" | "rejected" | "all";
 function StatusBadge({ status }: { status: StoreApprovalStatus | null }) {
   if (status === "review") {
     return (
-      <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-400">
+      <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-600">
         Pending Review
       </span>
     );
@@ -105,8 +105,8 @@ export default function JewellerApprovalsPage() {
     <section className="space-y-5">
       <div>
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-6 w-6 text-amber-400" />
-          <h1 className="text-xl font-semibold text-slate-100">Jeweller Approvals</h1>
+          <ShieldCheck className="h-6 w-6 text-blue-600" />
+          <h1 className="text-xl font-semibold text-slate-900">Jeweller Approvals</h1>
         </div>
         <p className="mt-1 text-sm text-slate-400">
           Stores appear here only after the jeweller completes onboarding, adds at least 5
@@ -122,20 +122,20 @@ export default function JewellerApprovalsPage() {
             onClick={() => setTab(key)}
             className={`rounded-xl border p-3 text-left transition ${
               tab === key
-                ? "border-amber-500/50 bg-amber-500/10"
-                : "border-slate-800 bg-slate-900/50 hover:border-slate-700"
+                ? "border-blue-500/50 bg-blue-50"
+                : "border-slate-200 bg-white hover:border-slate-200"
             }`}
           >
             <p className="text-xs text-slate-400">{label}</p>
             <p
               className={`mt-1 text-2xl font-semibold ${
                 key === "review"
-                  ? "text-amber-400"
+                  ? "text-blue-600"
                   : key === "approved"
                     ? "text-emerald-400"
                     : key === "rejected"
                       ? "text-red-400"
-                      : "text-slate-100"
+                      : "text-slate-900"
               }`}
             >
               {counts[key]}
@@ -152,7 +152,7 @@ export default function JewellerApprovalsPage() {
             onClick={() => setTab(key)}
             className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition ${
               tab === key
-                ? "bg-amber-500 text-slate-900"
+                ? "bg-blue-600 text-white"
                 : "bg-slate-800 text-slate-300 hover:bg-slate-700"
             }`}
           >
@@ -179,8 +179,8 @@ export default function JewellerApprovalsPage() {
         </Card>
       ) : (
         <Card className="overflow-x-auto p-0">
-          <table className="w-full min-w-[800px] text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-900">
+          <table className="admin-table min-w-[800px]">
+            <thead>
               <tr>
                 <th className="px-4 py-3 font-medium text-slate-300">Store</th>
                 <th className="px-4 py-3 font-medium text-slate-300">Owner</th>
@@ -205,10 +205,10 @@ export default function JewellerApprovalsPage() {
                       router.push(ROUTES.storeReview(boutique.id));
                     }
                   }}
-                  className="cursor-pointer border-b border-slate-800/70 align-middle transition-colors hover:bg-slate-900/60 focus:bg-slate-900/60 focus:outline-none"
+                  className="cursor-pointer border-b border-slate-200/70 align-middle transition-colors hover:bg-slate-50 focus:bg-slate-50 focus:outline-none"
                 >
                   <td className="px-4 py-3">
-                    <p className="font-medium text-slate-100">{boutique.name}</p>
+                    <p className="font-medium text-slate-900">{boutique.name}</p>
                     {boutique.member_id ? (
                       <p className="text-xs text-slate-500">{boutique.member_id}</p>
                     ) : null}
@@ -236,7 +236,7 @@ export default function JewellerApprovalsPage() {
                       ? format(new Date(boutique.created_at), "dd MMM yyyy")
                       : "-"}
                   </td>
-                  <td className="px-4 py-3 text-amber-400">
+                  <td className="px-4 py-3 text-blue-600">
                     <span className="inline-flex items-center gap-1 text-xs font-medium">
                       Review <ChevronRight className="h-3.5 w-3.5" />
                     </span>

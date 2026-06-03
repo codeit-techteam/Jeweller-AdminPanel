@@ -2,7 +2,10 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { Building2 } from "lucide-react";
+import { EmptyState } from "@/components/feedback/empty-state";
 import { ErrorState } from "@/components/feedback/error-state";
+import { PageHeader } from "@/components/layout/page-header";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -45,28 +48,22 @@ export default function BoutiquesPage() {
   }
 
   return (
-    <section className="space-y-4">
-      <div>
-        <h1 className="text-xl font-semibold">Boutiques Management</h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Manage boutique verification, featured status, and active/inactive controls.
-        </p>
-      </div>
+    <section className="space-y-8">
+      <PageHeader
+        title="Boutiques Management"
+        subtitle="Manage boutique verification, featured status, and active/inactive controls."
+      />
 
       {boutiques.length === 0 ? (
-        <Card className="p-8 text-center">
-          <p className="text-base font-medium text-slate-200">No boutiques found</p>
-          <p className="mt-2 text-sm text-slate-400">
-            The API returned an empty list. Add boutiques or verify backend filters.
-          </p>
-          <Button className="mt-4" variant="outline" onClick={() => query.refetch()}>
-            Refresh
-          </Button>
-        </Card>
+        <EmptyState
+          icon={Building2}
+          title="No boutiques found"
+          description="The API returned an empty list. Add boutiques or verify backend filters."
+        />
       ) : (
-        <Card className="overflow-x-auto p-0">
-          <table className="w-full min-w-[980px] text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-900">
+        <Card className="overflow-hidden p-0">
+          <table className="admin-table min-w-[980px]">
+            <thead>
               <tr>
                 <th className="px-4 py-3 font-medium text-slate-300">Image</th>
                 <th className="px-4 py-3 font-medium text-slate-300">Name</th>
@@ -79,10 +76,10 @@ export default function BoutiquesPage() {
               {boutiques.map((boutique) => (
                 <tr
                   key={boutique.id}
-                  className="cursor-pointer border-b border-slate-800/80 align-middle transition-colors hover:bg-slate-900/80"
+                  className="cursor-pointer align-middle"
                   onClick={() => router.push(`/boutiques/${boutique.id}`)}
                 >
-                  <td className="px-4 py-3">
+                  <td>
                     {boutique.image ? (
                       <img
                         src={boutique.image}
@@ -95,12 +92,12 @@ export default function BoutiquesPage() {
                       </div>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-slate-100">{boutique.name}</td>
-                  <td className="px-4 py-3 text-slate-300">{boutique.location ?? "Unknown"}</td>
-                  <td className="px-4 py-3 text-slate-300">
+                  <td>{boutique.name}</td>
+                  <td>{boutique.location ?? "Unknown"}</td>
+                  <td>
                     {typeof boutique.rating === "number" ? boutique.rating.toFixed(1) : "N/A"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <div className="flex flex-wrap gap-2">
                       <Button
                         size="sm"

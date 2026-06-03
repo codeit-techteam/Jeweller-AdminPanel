@@ -8,6 +8,8 @@ export const ROUTES = {
   storeReview: (id: string) => `/jeweller-approvals/${id}`,
   users: "/users",
   appointments: "/appointments",
+  supportCenter: "/support/chat",
+  supportCallbackRequests: "/support/callback-requests",
   occasions: "/occasions",
   categories: "/categories",
   menu: "/menu-categories",
@@ -17,4 +19,7 @@ export const ROUTES = {
   productDetails: (id: string) => `/products/${id}`,
   newProduct: "/products/new",
   relationshipSections: "/relationship-sections",
+  notifications: "/notifications",
+  notificationsSend: "/notifications/send",
+  notificationDetail: (id: string) => `/notifications/${id}`,
 };
