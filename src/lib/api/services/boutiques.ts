@@ -1,5 +1,11 @@
 import { api } from "@/lib/api";
-import type { ApiResponse, Boutique, BoutiqueDetails, UpdateBoutiquePayload } from "@/types";
+import type {
+  ApiResponse,
+  Boutique,
+  BoutiqueDetails,
+  PatchBoutiqueAdminPayload,
+  UpdateBoutiquePayload,
+} from "@/types";
 
 export async function listBoutiques() {
   console.info("[boutiques:debug] Fetching boutiques from", "/boutiques");
@@ -130,12 +136,31 @@ export async function getBoutiqueDetails(id: string) {
       created_at: typeof legacy.created_at === "string" ? legacy.created_at : null,
       updated_at: typeof legacy.updated_at === "string" ? legacy.updated_at : null,
       deleted_at: typeof legacy.deleted_at === "string" ? legacy.deleted_at : null,
+      verification_status:
+        typeof legacy.verification_status === "string"
+          ? (legacy.verification_status as BoutiqueDetails["verification_status"])
+          : "PENDING",
+      admin_note: typeof legacy.admin_note === "string" ? legacy.admin_note : null,
+      verification_rejected_reason:
+        typeof legacy.verification_rejected_reason === "string"
+          ? legacy.verification_rejected_reason
+          : null,
+      verified_at: typeof legacy.verified_at === "string" ? legacy.verified_at : null,
+      is_featured:
+        typeof legacy.is_featured === "boolean"
+          ? legacy.is_featured
+          : Boolean(legacy.featured),
     } satisfies BoutiqueDetails;
   }
 }
 
 export async function updateBoutique(id: string, payload: UpdateBoutiquePayload) {
   const { data } = await api.put<ApiResponse<BoutiqueDetails>>(`/boutiques/${id}`, payload);
+  return data.data;
+}
+
+export async function patchBoutiqueAdmin(id: string, payload: PatchBoutiqueAdminPayload) {
+  const { data } = await api.patch<ApiResponse<BoutiqueDetails>>(`/boutiques/${id}`, payload);
   return data.data;
 }
 

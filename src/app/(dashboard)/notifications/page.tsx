@@ -45,7 +45,7 @@ export default function NotificationsDashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">Notification Management</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-600">
             Single engine powers bell, notification center, in-app alerts, and push delivery.
           </p>
         </div>
@@ -78,14 +78,14 @@ export default function NotificationsDashboardPage() {
       )}
 
       <Card className="flex items-start gap-4 p-5">
-        <div className="rounded-full bg-slate-800 p-3">
+        <div className="rounded-full bg-slate-100 p-3">
           <BellRing className="h-6 w-6 text-blue-600" />
         </div>
         <div className="flex-1">
           <h2 className="text-lg font-semibold text-slate-900">Centralized engine</h2>
-          <p className="mt-1 text-sm text-slate-400">
-            All channels read from <code className="text-slate-300">notifications</code> +{" "}
-            <code className="text-slate-300">user_notifications</code>. Realtime updates the app;
+          <p className="mt-1 text-sm text-slate-600">
+            All channels read from <code className="text-slate-700">notifications</code> +{" "}
+            <code className="text-slate-700">user_notifications</code>. Realtime updates the app;
             Expo Push handles background/closed states.
           </p>
         </div>
@@ -98,9 +98,9 @@ export default function NotificationsDashboardPage() {
             Could not load the notification list. Ensure the backend is running on port 5105.
           </p>
         ) : listQuery.isLoading ? (
-          <p className="mt-3 text-sm text-slate-400">Loading...</p>
+          <p className="mt-3 text-sm text-slate-600">Loading...</p>
         ) : (listQuery.data ?? []).length === 0 ? (
-          <p className="mt-3 text-sm text-slate-400">No notifications sent yet.</p>
+          <p className="mt-3 text-sm text-slate-600">No notifications sent yet.</p>
         ) : (
           <ul className="mt-4 divide-y divide-slate-800">
             {listQuery.data!.map((row) => (
@@ -110,7 +110,7 @@ export default function NotificationsDashboardPage() {
                   className="block hover:text-blue-600"
                 >
                   <p className="font-medium text-slate-900">{row.title}</p>
-                  <p className="mt-1 line-clamp-1 text-sm text-slate-400">{row.message}</p>
+                  <p className="mt-1 line-clamp-1 text-sm text-slate-600">{row.message}</p>
                   <p className="mt-1 text-xs text-slate-500">
                     {row.type} · {new Date(row.created_at).toLocaleString()}
                   </p>

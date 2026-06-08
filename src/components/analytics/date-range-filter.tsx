@@ -35,7 +35,7 @@ export function DateRangeFilter({
           onClick={() => onPresetChange(p.id)}
           className={cn(
             "pill-filter",
-            preset === p.id ? "pill-filter-active" : "text-slate-400 hover:text-slate-200",
+            preset === p.id ? "pill-filter-active" : "text-slate-600 hover:text-slate-800",
           )}
         >
           {p.label}
@@ -54,7 +54,7 @@ export function DateRangeFilter({
             onChange={(e) =>
               onCustomChange(new Date(e.target.value).toISOString(), to ?? new Date().toISOString())
             }
-            className="focus-gold rounded-lg border border-white/[0.08] bg-[#071B3B]/60 px-2 py-1.5 text-xs text-slate-200"
+            className="focus-gold rounded-lg border border-white/[0.08] bg-[#071B3B]/60 px-2 py-1.5 text-xs text-slate-800"
           />
           <span className="text-slate-600">→</span>
           <input
@@ -63,7 +63,7 @@ export function DateRangeFilter({
             onChange={(e) =>
               onCustomChange(from ?? new Date().toISOString(), new Date(e.target.value).toISOString())
             }
-            className="focus-gold rounded-lg border border-white/[0.08] bg-[#071B3B]/60 px-2 py-1.5 text-xs text-slate-200"
+            className="focus-gold rounded-lg border border-white/[0.08] bg-[#071B3B]/60 px-2 py-1.5 text-xs text-slate-800"
           />
         </motion.div>
       ) : null}

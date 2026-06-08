@@ -47,13 +47,24 @@ export interface ProductPriceBreakupWrite {
 export interface Product {
   id: string;
   name: string;
-  status: "draft" | "active" | "archived";
+  status:
+    | "draft"
+    | "active"
+    | "archived"
+    | "ACTIVE"
+    | "FLAGGED"
+    | "SUSPENDED"
+    | "PENDING_CORRECTION"
+    | "DRAFT"
+    | "ARCHIVED";
   category: string;
   category_name?: string;
   category_id?: string | null;
   boutique_id?: string | null;
   primary_boutique_id?: string | null;
   boutique_name?: string;
+  owner_jeweller_id?: string | null;
+  last_admin_action_at?: string | null;
   price: number;
   rating?: number | null;
   reviews_count?: number;
@@ -127,6 +138,8 @@ export interface CategoryOption {
 
 export type StoreApprovalStatus = "pending" | "review" | "approved" | "rejected";
 
+export type BoutiqueVerificationStatus = "PENDING" | "APPROVED" | "REJECTED";
+
 export interface BusinessDocument {
   id: string;
   boutique_id: string;
@@ -188,6 +201,8 @@ export interface StoreReviewDetails {
   updated_at: string | null;
   canReview: boolean;
   products_count: number;
+  verification_status?: BoutiqueVerificationStatus;
+  verification_rejected_reason?: string | null;
 }
 
 export interface Boutique {
@@ -213,6 +228,14 @@ export interface Boutique {
   created_at?: string | null;
   status?: string;
   is_active?: boolean;
+  verified?: boolean;
+  is_verified?: boolean;
+  featured?: boolean;
+  is_featured?: boolean;
+  verification_status?: BoutiqueVerificationStatus;
+  admin_note?: string | null;
+  verification_rejected_reason?: string | null;
+  verified_at?: string | null;
 }
 
 export type BoutiqueStatus = "active" | "inactive";
@@ -247,6 +270,20 @@ export interface BoutiqueDetails extends Boutique {
   created_at: string | null;
   updated_at: string | null;
   deleted_at: string | null;
+  verification_status?: BoutiqueVerificationStatus;
+  admin_note?: string | null;
+  verification_rejected_reason?: string | null;
+  verified_at?: string | null;
+  is_featured?: boolean;
+}
+
+export interface PatchBoutiqueAdminPayload {
+  is_verified?: boolean;
+  is_featured?: boolean;
+  is_active?: boolean;
+  admin_note?: string | null;
+  verification_status?: BoutiqueVerificationStatus;
+  verification_rejected_reason?: string | null;
 }
 
 export interface UpdateBoutiquePayload {

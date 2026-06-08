@@ -20,7 +20,7 @@ function useJewellerPendingCount() {
   });
   if (!data) return 0;
   return data.filter(
-    (b) => b.is_self_managed && isAwaitingAdminReview(b.store_status),
+    (b) => b.is_self_managed && isAwaitingAdminReview(b.verification_status, b.store_status),
   ).length;
 }
 
@@ -59,7 +59,7 @@ export function Sidebar() {
                 <Icon
                   className={cn(
                     "h-[18px] w-[18px] shrink-0 transition-colors duration-200",
-                    active ? "text-blue-600" : "text-slate-400 group-hover:text-blue-600",
+                    active ? "text-blue-600" : "text-slate-600 group-hover:text-blue-600",
                   )}
                 />
                 <span className="flex-1 leading-snug">{item.title}</span>

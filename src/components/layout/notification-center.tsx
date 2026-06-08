@@ -75,7 +75,7 @@ export function NotificationCenter() {
                       <p className="text-sm font-medium text-slate-900 line-clamp-1">{n.title}</p>
                       <p className="mt-0.5 text-xs text-slate-500 line-clamp-2">{n.message}</p>
                       {n.created_at ? (
-                        <p className="mt-1 text-[10px] text-slate-400">
+                        <p className="mt-1 text-[10px] text-slate-600">
                           {new Date(n.created_at).toLocaleString()}
                         </p>
                       ) : null}

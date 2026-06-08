@@ -32,14 +32,14 @@ function StatusBadge({ status, badge }: { status: AppointmentStatus; badge: stri
   }
   if (status === "completed") {
     return (
-      <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-400">
+      <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200">
         Completed
       </span>
     );
   }
   if (badge === "past") {
     return (
-      <span className="inline-flex rounded-full bg-slate-600/50 px-2.5 py-1 text-xs font-semibold text-slate-300">
+      <span className="inline-flex rounded-full bg-slate-600/50 px-2.5 py-1 text-xs font-semibold text-slate-700">
         Past (upcoming)
       </span>
     );
@@ -188,7 +188,7 @@ export default function AppointmentsPage() {
       <section className="space-y-4">
         <div>
           <h1 className="text-xl font-semibold">Appointments Management</h1>
-          <p className="mt-2 text-sm text-slate-400">Loading bookings from the platform…</p>
+          <p className="mt-2 text-sm text-slate-600">Loading bookings from the platform…</p>
         </div>
         <AppointmentsSkeleton />
       </section>
@@ -217,7 +217,7 @@ export default function AppointmentsPage() {
             <CalendarClock className="h-5 w-5 text-blue-600" />
             Appointments Management
           </h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-slate-600">
             View customer bookings and filter by boutique or status.
           </p>
         </div>
@@ -254,7 +254,7 @@ export default function AppointmentsPage() {
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                 statusFilter === tab.id
                   ? "bg-blue-100 text-blue-600"
-                  : "bg-slate-800 text-slate-400 hover:text-slate-200"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
               }`}
             >
               {tab.label}
@@ -273,7 +273,7 @@ export default function AppointmentsPage() {
             />
           </div>
           <select
-            className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-200"
+            className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800"
             value={boutiqueFilter}
             onChange={(e) => {
               setBoutiqueFilter(e.target.value);
@@ -292,8 +292,8 @@ export default function AppointmentsPage() {
 
       {filteredRows.length === 0 ? (
         <Card className="p-8 text-center">
-          <p className="text-base font-medium text-slate-200">No appointments found</p>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="text-base font-medium text-slate-800">No appointments found</p>
+          <p className="mt-2 text-sm text-slate-600">
             {search || boutiqueFilter || statusFilter !== "all"
               ? "Try clearing filters or search."
               : "New customer bookings will appear here when created in the app."}
@@ -305,13 +305,13 @@ export default function AppointmentsPage() {
           <table className="admin-table min-w-[960px]">
             <thead>
               <tr>
-                <th className="px-4 py-3 font-medium text-slate-300">Customer</th>
-                <th className="px-4 py-3 font-medium text-slate-300">Phone</th>
-                <th className="px-4 py-3 font-medium text-slate-300">Boutique</th>
-                <th className="px-4 py-3 font-medium text-slate-300">Service</th>
-                <th className="px-4 py-3 font-medium text-slate-300">When</th>
-                <th className="px-4 py-3 font-medium text-slate-300">Status</th>
-                <th className="px-4 py-3 font-medium text-slate-300">Booked</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Customer</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Phone</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Boutique</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Service</th>
+                <th className="px-4 py-3 font-medium text-slate-700">When</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Status</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Booked</th>
               </tr>
             </thead>
             <tbody>
@@ -327,19 +327,19 @@ export default function AppointmentsPage() {
                 return (
                   <tr key={row.id} className="border-b border-slate-200/80 align-middle">
                     <td className="px-4 py-3 font-medium text-slate-900">{displayName}</td>
-                    <td className="px-4 py-3 text-slate-300">{displayPhone}</td>
+                    <td className="px-4 py-3 text-slate-700">{displayPhone}</td>
                     <td className="px-4 py-3">
                       <p className="text-slate-900">{row.boutiqueName}</p>
                       {row.boutiqueSlug ? (
                         <p className="text-xs text-slate-500">{row.boutiqueSlug}</p>
                       ) : null}
                     </td>
-                    <td className="px-4 py-3 text-slate-300">{service}</td>
-                    <td className="px-4 py-3 text-slate-300">{whenLabel}</td>
+                    <td className="px-4 py-3 text-slate-700">{service}</td>
+                    <td className="px-4 py-3 text-slate-700">{whenLabel}</td>
                     <td className="px-4 py-3">
                       <StatusBadge status={row.status} badge={row.badge} />
                     </td>
-                    <td className="px-4 py-3 text-slate-400">{bookedAt}</td>
+                    <td className="px-4 py-3 text-slate-600">{bookedAt}</td>
                   </tr>
                 );
               })}
@@ -348,7 +348,7 @@ export default function AppointmentsPage() {
         </Card>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-600">
             Showing {rangeStart}–{rangeEnd} of {filteredRows.length}
             {totalPages > 1 ? ` · Page ${page} of ${totalPages}` : ""}
           </p>

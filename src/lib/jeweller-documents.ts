@@ -3,21 +3,37 @@ const JEWELLER_DOCUMENTS_BUCKET = "jeweller-documents";
 /** Minimum products required before a jeweller can launch (matches Jewellers App). */
 export const MIN_PRODUCTS_FOR_LAUNCH = 5;
 
+import type { BoutiqueVerificationStatus } from "@/types";
+
 /**
- * True only after the jeweller completes onboarding, adds >= 5 products, and launches.
- * `pending` means onboarding is still in progress — not admin review.
+ * True when document verification is pending admin review.
+ * Supports legacy store_status=review and new verification_status=PENDING.
  */
 export function isAwaitingAdminReview(
-  status: string | null | undefined,
+  verificationStatus: BoutiqueVerificationStatus | string | null | undefined,
+  storeStatus?: string | null,
 ): boolean {
-  return (status ?? "").toLowerCase() === "review";
+  const verification = (verificationStatus ?? "").toUpperCase();
+  if (verification === "PENDING") return true;
+  if (verification === "APPROVED" || verification === "REJECTED") return false;
+  return (storeStatus ?? "").toLowerCase() === "review";
+}
+
+export function verificationStatusLabel(
+  status: BoutiqueVerificationStatus | string | null | undefined,
+): string {
+  const value = (status ?? "PENDING").toUpperCase();
+  if (value === "APPROVED") return "Approved";
+  if (value === "REJECTED") return "Rejected";
+  return "Pending";
 }
 
 /** @deprecated Use isAwaitingAdminReview — kept for call-site clarity during migration */
 export function isPendingApprovalStatus(
-  status: string | null | undefined,
+  verificationStatus: string | null | undefined,
+  storeStatus?: string | null,
 ): boolean {
-  return isAwaitingAdminReview(status);
+  return isAwaitingAdminReview(verificationStatus, storeStatus);
 }
 
 export function resolveJewellerDocumentUrl(

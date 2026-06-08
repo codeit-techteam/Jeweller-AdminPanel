@@ -9,7 +9,7 @@ export function ReviewSection({
 }) {
   return (
     <section className="space-y-3">
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{title}</h3>
+      <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-600">{title}</h3>
       {children}
     </section>
   );

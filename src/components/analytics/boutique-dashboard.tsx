@@ -60,7 +60,7 @@ export function BoutiqueDashboard({ data, isFetching }: BoutiqueDashboardProps) 
 
         <section className="grid gap-4 lg:grid-cols-2">
           <Card>
-            <h3 className="mb-3 text-sm font-medium text-slate-300">Recently Added Products</h3>
+            <h3 className="mb-3 text-sm font-medium text-slate-700">Recently Added Products</h3>
             <DataTable
               columns={[
                 { key: "name", header: "Product" },

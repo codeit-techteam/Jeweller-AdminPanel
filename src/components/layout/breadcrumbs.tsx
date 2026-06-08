@@ -61,7 +61,7 @@ export function Breadcrumbs() {
     <nav aria-label="Breadcrumb" className="flex min-w-0 flex-wrap items-center gap-1 text-sm">
       <Link
         href={ROUTES.dashboard}
-        className="flex shrink-0 items-center text-slate-400 transition-colors duration-200 hover:text-blue-600"
+        className="flex shrink-0 items-center text-slate-600 transition-colors duration-200 hover:text-blue-600"
         aria-label="Home"
       >
         <Home className="h-3.5 w-3.5" />
@@ -70,7 +70,7 @@ export function Breadcrumbs() {
         const isLast = i === crumbs.length - 1;
         return (
           <span key={crumb.href} className="flex min-w-0 items-center gap-1">
-            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-300" aria-hidden />
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-700" aria-hidden />
             {isLast ? (
               <span className="truncate font-medium text-blue-700">{crumb.label}</span>
             ) : (

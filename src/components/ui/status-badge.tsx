@@ -12,6 +12,9 @@ const TONE_STYLES: Record<StatusTone, string> = {
 
 function normalizeStatus(status: string): StatusTone {
   const s = status.toLowerCase().replace(/_/g, " ");
+  if (s.includes("suspended")) return "rejected";
+  if (s.includes("flagged")) return "pending";
+  if (s.includes("correction")) return "pending";
   if (
     s.includes("approved") ||
     s.includes("verified") ||

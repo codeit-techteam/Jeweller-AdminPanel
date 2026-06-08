@@ -32,7 +32,7 @@ export function ExportToolbar({ layer, query }: ExportToolbarProps) {
   };
 
   const btnClass = cn(
-    "btn-glass inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-300",
+    "btn-glass inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-700",
     "transition-all duration-200 hover:text-blue-700",
   );
 

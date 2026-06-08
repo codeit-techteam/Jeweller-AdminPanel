@@ -17,6 +17,7 @@ export const ROUTES = {
   offers: "/offers",
   gifts: "/gifts",
   productDetails: (id: string) => `/products/${id}`,
+  productActivity: "/products/activity",
   newProduct: "/products/new",
   relationshipSections: "/relationship-sections",
   notifications: "/notifications",

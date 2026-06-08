@@ -200,7 +200,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
         <div>
           <h1 className="text-xl font-semibold">{title}</h1>
           {description ? (
-            <p className="mt-1 text-sm text-slate-400">{description}</p>
+            <p className="mt-1 text-sm text-slate-600">{description}</p>
           ) : null}
         </div>
         <Button onClick={openCreate}>
@@ -217,15 +217,15 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
               {listColumns.map((column) => (
                 <th
                   key={column.key}
-                  className="px-3 py-3 font-medium text-slate-300"
+                  className="px-3 py-3 font-medium text-slate-700"
                 >
                   {column.header}
                 </th>
               ))}
-              <th className="w-16 px-3 py-3 text-center font-medium text-slate-300">
+              <th className="w-16 px-3 py-3 text-center font-medium text-slate-700">
                 Order
               </th>
-              <th className="w-32 px-3 py-3 text-right font-medium text-slate-300">
+              <th className="w-32 px-3 py-3 text-right font-medium text-slate-700">
                 Actions
               </th>
             </tr>
@@ -242,7 +242,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
                 {listColumns.map((column) => (
                   <td
                     key={column.key}
-                    className="px-3 py-3 text-slate-200 align-middle"
+                    className="px-3 py-3 text-slate-800 align-middle"
                   >
                     {column.render
                       ? column.render(row)
@@ -283,7 +283,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
                       title={row.is_active ? "Hide on app" : "Show on app"}
                     >
                       {row.is_active ? (
-                        <Eye className="h-4 w-4 text-emerald-400" />
+                        <Eye className="h-4 w-4 text-emerald-700" />
                       ) : (
                         <EyeOff className="h-4 w-4 text-slate-500" />
                       )}
@@ -347,9 +347,15 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
                       helper={field.helper}
                       folder={field.imageFolder ?? imageFolder}
                       value={typeof value === "string" ? value : ""}
-                      onChange={(url) =>
-                        updateDraft(String(field.key), url || null)
-                      }
+                      onChange={(url) => {
+                        const next = url || null;
+                        updateDraft(String(field.key), next);
+                        // Categories keep a legacy `category_image_url` column; sync it
+                        // when admins upload to the `image` field so saves don't ignore CMS uploads.
+                        if (String(field.key) === "image") {
+                          updateDraft("category_image_url", next);
+                        }
+                      }}
                     />
                   </div>
                 );
@@ -358,7 +364,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
               if (field.type === "textarea") {
                 return (
                   <div key={String(field.key)} className="lg:col-span-2">
-                    <label className="mb-1 block text-sm text-slate-300">
+                    <label className="mb-1 block text-sm text-slate-700">
                       {field.label}
                     </label>
                     {field.helper ? (
@@ -381,7 +387,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
                 return (
                   <label
                     key={String(field.key)}
-                    className="flex items-center gap-2 text-sm text-slate-300"
+                    className="flex items-center gap-2 text-sm text-slate-700"
                   >
                     <input
                       type="checkbox"
@@ -402,7 +408,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
                   : "";
                 return (
                   <div key={String(field.key)}>
-                    <label className="mb-1 block text-sm text-slate-300">
+                    <label className="mb-1 block text-sm text-slate-700">
                       {field.label}
                     </label>
                     {field.helper ? (
@@ -427,7 +433,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
               if (field.type === "number") {
                 return (
                   <div key={String(field.key)}>
-                    <label className="mb-1 block text-sm text-slate-300">
+                    <label className="mb-1 block text-sm text-slate-700">
                       {field.label}
                     </label>
                     {field.helper ? (
@@ -452,7 +458,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
 
               return (
                 <div key={String(field.key)}>
-                  <label className="mb-1 block text-sm text-slate-300">
+                  <label className="mb-1 block text-sm text-slate-700">
                     {field.label}
                   </label>
                   {field.helper ? (
@@ -471,7 +477,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
           </div>
 
           <div className="rounded-md border border-slate-200 bg-white/40 p-3">
-            <label className="flex items-center gap-2 text-sm text-slate-300">
+            <label className="flex items-center gap-2 text-sm text-slate-700">
               <input
                 type="checkbox"
                 checked={
@@ -484,7 +490,7 @@ export function CmsSectionManager<T extends CmsBase = CmsBase>({
               Visible on app (active)
             </label>
             <div className="mt-3">
-              <label className="mb-1 block text-sm text-slate-300">
+              <label className="mb-1 block text-sm text-slate-700">
                 Sort order
               </label>
               <Input

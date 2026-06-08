@@ -29,16 +29,16 @@ export default function CategoriesPage() {
           key: "image",
           header: "Preview",
           render: (row) => {
-            const src = row.category_image_url ?? row.image;
+            const src = row.image ?? row.category_image_url;
             return src ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={src}
                 alt={row.name}
-                className="h-14 w-14 rounded-lg object-cover ring-1 ring-slate-700"
+                className="h-14 w-14 rounded-lg object-cover ring-1 ring-slate-200"
               />
             ) : (
-              <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-slate-800 text-[10px] text-slate-500">
+              <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-slate-100 text-[10px] text-slate-500">
                 No image
               </div>
             );

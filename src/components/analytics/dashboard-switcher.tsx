@@ -68,7 +68,7 @@ export function DashboardSwitcher({ active, onChange }: DashboardSwitcherProps) 
                   : "border-slate-100 bg-slate-50",
               )}
             >
-              <Icon className={cn("h-5 w-5", isActive ? "text-blue-600" : "text-slate-400")} />
+              <Icon className={cn("h-5 w-5", isActive ? "text-blue-600" : "text-slate-600")} />
             </div>
             <p className={cn("font-semibold", isActive ? "text-blue-800" : "text-slate-800")}>
               {tab.label}

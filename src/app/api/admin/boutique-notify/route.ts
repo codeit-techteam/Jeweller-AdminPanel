@@ -19,32 +19,43 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: { jeweller_user_id: string; boutique_id: string; reason: string };
+  let body: {
+    jeweller_user_id: string;
+    boutique_id: string;
+    reason?: string;
+    event?: "approved" | "rejected";
+  };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ success: false, message: "Invalid JSON body" }, { status: 400 });
   }
 
-  const { jeweller_user_id, boutique_id, reason } = body;
-  if (!jeweller_user_id || !boutique_id || !reason?.trim()) {
+  const { jeweller_user_id, boutique_id, reason, event = "rejected" } = body;
+  if (!jeweller_user_id || !boutique_id) {
     return NextResponse.json({ success: false, message: "Missing required fields" }, { status: 400 });
+  }
+  if (event === "rejected" && !reason?.trim()) {
+    return NextResponse.json({ success: false, message: "Rejection reason is required" }, { status: 400 });
   }
 
   const adminSupabase = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false },
   });
 
+  const isApproved = event === "approved";
   const { error } = await adminSupabase.rpc("deliver_notification", {
     p_user_id: jeweller_user_id,
-    p_title: "Store Review Feedback",
-    p_message: reason.trim(),
+    p_title: isApproved ? "Documents Approved" : "Store Review Feedback",
+    p_message: isApproved
+      ? "Your boutique verification documents have been approved. An admin can now verify your store."
+      : reason!.trim(),
     p_type: "approval",
     p_action_type: "boutique",
     p_action_id: boutique_id,
     p_metadata: {
       boutiqueId: boutique_id,
-      source_event: "boutique_review_feedback",
+      source_event: isApproved ? "boutique_documents_approved" : "boutique_review_feedback",
       route: "/(app)/boutique-profile",
     },
   });

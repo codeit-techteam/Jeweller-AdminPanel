@@ -43,7 +43,7 @@ export default function OccasionsPage() {
                 className="h-12 w-12 rounded-md object-cover"
               />
             ) : (
-              <div className="h-12 w-12 rounded-md bg-slate-800" />
+              <div className="h-12 w-12 rounded-md bg-slate-100" />
             ),
         },
         { key: "title", header: "Title" },

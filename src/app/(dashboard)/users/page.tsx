@@ -50,11 +50,11 @@ export default function UsersPage() {
           <table className="admin-table min-w-[900px]">
             <thead>
               <tr>
-                <th className="px-4 py-3 font-medium text-slate-300">Profile</th>
-                <th className="px-4 py-3 font-medium text-slate-300">Name</th>
-                <th className="px-4 py-3 font-medium text-slate-300">Phone</th>
-                <th className="px-4 py-3 font-medium text-slate-300">Joined</th>
-                <th className="px-4 py-3 font-medium text-slate-300">Id</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Profile</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Name</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Phone</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Joined</th>
+                <th className="px-4 py-3 font-medium text-slate-700">Id</th>
               </tr>
             </thead>
             <tbody>
@@ -64,7 +64,7 @@ export default function UsersPage() {
                     {user.profile_image ? (
                       <img src={user.profile_image} alt={user.name} className="h-10 w-10 rounded-full object-cover" />
                     ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-400">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-600">
                         N/A
                       </div>
                     )}

@@ -62,8 +62,8 @@ function StatusBadge({ status }: { status: string }) {
     assigned: "bg-blue-500/15 text-blue-400",
     in_progress: "bg-violet-500/15 text-violet-400",
     waiting_for_customer: "bg-orange-500/15 text-orange-400",
-    resolved: "bg-emerald-500/15 text-emerald-400",
-    closed: "bg-slate-600/50 text-slate-300",
+    resolved: "bg-emerald-500/15 text-emerald-700",
+    closed: "bg-slate-600/50 text-slate-700",
   };
   return (
     <span
@@ -180,7 +180,7 @@ export default function SupportCenterPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Support Center</h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-600">
             Live customer support — tickets, chat, and agent assignment
           </p>
         </div>
@@ -248,7 +248,7 @@ export default function SupportCenterPage() {
 
       <div className="grid min-h-[560px] gap-4 lg:grid-cols-5">
         <Card className="lg:col-span-2 overflow-hidden">
-          <div className="border-b border-slate-200 px-4 py-3 text-sm font-semibold text-slate-200">
+          <div className="border-b border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800">
             Conversations ({filtered.length})
           </div>
           <div className="max-h-[520px] overflow-y-auto">
@@ -283,7 +283,7 @@ export default function SupportCenterPage() {
                   <p className="mt-1 text-sm font-medium text-slate-900">
                     {row.customerName ?? "Customer"}
                   </p>
-                  <p className="mt-0.5 line-clamp-1 text-xs text-slate-400">
+                  <p className="mt-0.5 line-clamp-1 text-xs text-slate-600">
                     {row.lastMessage ?? "—"}
                   </p>
                   <p className="mt-1 text-[10px] text-slate-500">
@@ -312,13 +312,13 @@ export default function SupportCenterPage() {
                     <p className="font-mono text-sm font-bold text-blue-600">
                       {conversation.ticketNumber}
                     </p>
-                    <p className="text-sm text-slate-300">
+                    <p className="text-sm text-slate-700">
                       {conversation.customerName ?? "Customer"} • ID {conversation.customerId.slice(0, 8)}…
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <select
-                      className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-200"
+                      className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-800"
                       value={conversation.status}
                       onChange={(e) => {
                         void patchConversation.mutateAsync({
@@ -333,7 +333,7 @@ export default function SupportCenterPage() {
                       ))}
                     </select>
                     <select
-                      className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-200"
+                      className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-800"
                       value={conversation.assignedAgentId ?? ""}
                       onChange={(e) => {
                         void patchConversation.mutateAsync({
@@ -367,7 +367,7 @@ export default function SupportCenterPage() {
                         <div
                           className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
                             isSystem
-                              ? "bg-slate-800 text-slate-400 italic"
+                              ? "bg-slate-100 text-slate-600 italic border border-slate-200"
                               : isCustomer
                                 ? "bg-blue-600 text-white"
                                 : "bg-blue-100 text-blue-800"
@@ -403,7 +403,7 @@ export default function SupportCenterPage() {
                   })
                 )}
                 {customerTyping.data ? (
-                  <p className="text-xs italic text-slate-400">Customer is typing…</p>
+                  <p className="text-xs italic text-slate-600">Customer is typing…</p>
                 ) : null}
                 <div ref={messagesEndRef} />
               </div>
@@ -413,7 +413,7 @@ export default function SupportCenterPage() {
                   Internal notes (agents only)
                 </label>
                 <textarea
-                  className="mb-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-200"
+                  className="mb-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800"
                   rows={2}
                   value={internalNotes}
                   onChange={(e) => setInternalNotes(e.target.value)}

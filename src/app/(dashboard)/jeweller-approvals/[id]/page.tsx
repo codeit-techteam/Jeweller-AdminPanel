@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useStoreReview } from "@/hooks/use-store-review";
-import { updateBoutique } from "@/lib/api/services/boutiques";
+import { patchBoutiqueAdmin } from "@/lib/api/services/boutiques";
 import { ROUTES } from "@/lib/constants/routes";
 import {
   isAwaitingAdminReview,
@@ -43,14 +43,14 @@ function StatusBadge({ status }: { status: StoreApprovalStatus | null }) {
   }
   if (status === "pending") {
     return (
-      <span className="inline-flex items-center rounded-full bg-slate-700 px-2.5 py-1 text-xs font-semibold text-slate-400">
+      <span className="inline-flex items-center rounded-full bg-slate-700 px-2.5 py-1 text-xs font-semibold text-slate-600">
         Onboarding
       </span>
     );
   }
   if (status === "approved") {
     return (
-      <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-400">
+      <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200">
         Approved
       </span>
     );
@@ -63,7 +63,7 @@ function StatusBadge({ status }: { status: StoreApprovalStatus | null }) {
     );
   }
   return (
-    <span className="inline-flex items-center rounded-full bg-slate-700 px-2.5 py-1 text-xs font-semibold text-slate-400">
+    <span className="inline-flex items-center rounded-full bg-slate-700 px-2.5 py-1 text-xs font-semibold text-slate-600">
       {status ?? "Unknown"}
     </span>
   );
@@ -89,25 +89,12 @@ function RejectDialog({
     }
     setIsSubmitting(true);
     try {
-      await updateBoutique(store.id, {
-        name: store.name,
-        location: store.location ?? store.address ?? store.full_address ?? "",
-        phone_number: store.contact_number ?? store.phone_number ?? "",
-        rating: 0,
-        verified: false,
+      await patchBoutiqueAdmin(store.id, {
+        verification_status: "REJECTED",
+        verification_rejected_reason: reason.trim(),
         is_verified: false,
-        featured: false,
+        is_featured: false,
         is_active: false,
-        status: "inactive",
-        description: store.description,
-        address: store.address ?? store.full_address,
-        phone: store.contact_number,
-        contact_number: store.contact_number,
-        whatsapp: store.whatsapp,
-        instagram: store.instagram,
-        opening_hours: store.opening_hours,
-        image: store.cover_image_url ?? store.image,
-        store_status: "rejected",
       });
 
       if (store.jeweller_user_id) {
@@ -118,6 +105,7 @@ function RejectDialog({
             jeweller_user_id: store.jeweller_user_id,
             boutique_id: store.id,
             reason: reason.trim(),
+            event: "rejected",
           }),
         });
         if (!notifyRes.ok) {
@@ -140,8 +128,8 @@ function RejectDialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/70 p-4">
       <Card className="w-full max-w-md space-y-4 border-slate-200">
         <h4 className="text-lg font-semibold text-slate-900">Reject Store</h4>
-        <p className="text-sm text-slate-400">
-          <span className="font-medium text-slate-200">{store.name}</span> — provide a reason
+        <p className="text-sm text-slate-600">
+          <span className="font-medium text-slate-800">{store.name}</span> — provide a reason
           that will be sent to the jeweller.
         </p>
         <textarea
@@ -184,33 +172,27 @@ export default function StoreReviewPage() {
     if (!store) return;
     setIsApproving(true);
     try {
-      await updateBoutique(store.id, {
-        name: store.name,
-        location: store.location ?? store.address ?? store.full_address ?? "",
-        phone_number: store.contact_number ?? store.phone_number ?? "",
-        rating: 0,
-        verified: true,
-        is_verified: true,
-        featured: false,
-        is_active: true,
-        status: "active",
-        description: store.description,
-        address: store.address ?? store.full_address ?? store.location ?? "",
-        phone: store.contact_number ?? store.phone_number ?? "",
-        contact_number: store.contact_number ?? store.phone_number ?? "",
-        whatsapp: store.whatsapp,
-        instagram: store.instagram ?? store.instagram_url,
-        opening_hours: store.opening_hours,
-        image: store.cover_image_url ?? store.image,
-        logo_url: store.logo_url,
-        banner_images: store.banner_images.length ? store.banner_images : store.cover_image_url ? [store.cover_image_url] : [],
-        gallery_images: store.gallery_images.length ? store.gallery_images : store.cover_image_url ? [store.cover_image_url] : [],
-        store_status: "approved",
-        is_onboarding_done: true,
+      await patchBoutiqueAdmin(store.id, {
+        verification_status: "APPROVED",
       });
+
+      if (store.jeweller_user_id) {
+        const notifyRes = await fetch("/api/admin/boutique-notify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            jeweller_user_id: store.jeweller_user_id,
+            boutique_id: store.id,
+            event: "approved",
+          }),
+        });
+        if (!notifyRes.ok) {
+          console.warn("[store-review] approval notification failed (non-fatal)");
+        }
+      }
       await queryClient.invalidateQueries({ queryKey: ["boutiques"] });
       await queryClient.invalidateQueries({ queryKey: ["store-review", store.id] });
-      toast.success(`${store.name} approved — store is now live!`);
+      toast.success(`${store.name} documents approved — Verify button unlocked on Boutiques page`);
       router.push(ROUTES.jewellerApprovals);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to approve store");
@@ -244,7 +226,9 @@ export default function StoreReviewPage() {
   const gstDoc = store.documents.find((d) => d.type === "gst");
   const bisDoc = store.documents.find((d) => d.type === "bis");
   const otherDocs = store.documents.filter((d) => d.type !== "gst" && d.type !== "bis");
-  const canReview = store.canReview && isAwaitingAdminReview(store.store_status);
+  const canReview =
+    store.canReview &&
+    isAwaitingAdminReview(store.verification_status, store.store_status);
   const ownerDisplay =
     store.owner_name ??
     store.ownerProfile?.full_name ??
@@ -263,7 +247,7 @@ export default function StoreReviewPage() {
         <div className="space-y-2">
           <Link
             href={ROUTES.jewellerApprovals}
-            className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-blue-600"
+            className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-blue-600"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to approvals
@@ -272,7 +256,7 @@ export default function StoreReviewPage() {
             <ShieldCheck className="h-7 w-7 text-blue-600" />
             <div>
               <h1 className="text-xl font-semibold text-slate-900">{store.name}</h1>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-slate-600">
                 {store.member_id ? `Member ID: ${store.member_id}` : `ID: ${store.id}`}
               </p>
             </div>
@@ -288,7 +272,7 @@ export default function StoreReviewPage() {
 
       {store.store_status === "pending" ? (
         <Card className="border-slate-200 bg-slate-50 p-4">
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-slate-700">
             This store is still in onboarding and has not been launched yet. It will appear for
             admin review only after the jeweller adds at least {MIN_PRODUCTS_FOR_LAUNCH} products
             and submits the store for review.
@@ -451,8 +435,8 @@ export default function StoreReviewPage() {
         <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-4 backdrop-blur lg:left-72">
           <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-slate-500">
-              Review all information and documents before approving. Approving makes the store live
-              for customers.
+              Review all documents before approving. Approval unlocks the Verify button on the
+              Boutiques page — verification badge and featuring are separate steps.
             </p>
             <div className="flex gap-3">
               <Button variant="destructive" onClick={() => setShowReject(true)}>
@@ -476,10 +460,10 @@ export default function StoreReviewPage() {
         </div>
       ) : (
         <Card className="border-slate-200 p-4">
-          <p className="text-sm text-slate-400">
-            This store has already been {store.store_status}.{" "}
+          <p className="text-sm text-slate-600">
+            Document review is complete ({store.verification_status ?? store.store_status}).{" "}
             <Link href={`/boutiques/${store.id}`} className="text-blue-600 hover:underline">
-              Open full boutique editor
+              View boutique details
             </Link>
           </p>
         </Card>

@@ -80,9 +80,15 @@ function mapProductRow(row: Record<string, unknown>): Product {
     status:
       row.status === "draft" ||
       row.status === "archived" ||
-      row.status === "active"
-        ? row.status
-        : "active",
+      row.status === "active" ||
+      row.status === "ACTIVE" ||
+      row.status === "FLAGGED" ||
+      row.status === "SUSPENDED" ||
+      row.status === "PENDING_CORRECTION" ||
+      row.status === "DRAFT" ||
+      row.status === "ARCHIVED"
+        ? (row.status as Product["status"])
+        : "ACTIVE",
     category: categoryName,
     category_name: categoryName,
     category_id: typeof row.category_id === "string" ? row.category_id : null,
@@ -145,6 +151,10 @@ function mapProductRow(row: Record<string, unknown>): Product {
     style: typeof row.style === "string" ? row.style : null,
     collection_name:
       typeof row.collection_name === "string" ? row.collection_name : null,
+    owner_jeweller_id:
+      typeof row.owner_jeweller_id === "string" ? row.owner_jeweller_id : null,
+    last_admin_action_at:
+      typeof row.last_admin_action_at === "string" ? row.last_admin_action_at : null,
   };
 }
 

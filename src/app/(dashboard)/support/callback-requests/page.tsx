@@ -74,8 +74,8 @@ function StatusBadge({ status }: { status: CallbackRequestStatus }) {
     pending: "bg-blue-50 text-blue-600",
     assigned: "bg-blue-500/15 text-blue-400",
     in_progress: "bg-violet-500/15 text-violet-400",
-    completed: "bg-emerald-500/15 text-emerald-400",
-    closed: "bg-slate-600/50 text-slate-300",
+    completed: "bg-emerald-500/15 text-emerald-700",
+    closed: "bg-slate-600/50 text-slate-700",
   };
   return (
     <span
@@ -247,7 +247,7 @@ export default function CallbackRequestsPage() {
       <section className="space-y-4">
         <div>
           <h1 className="text-xl font-semibold">Callback Requests</h1>
-          <p className="mt-2 text-sm text-slate-400">Loading support requests…</p>
+          <p className="mt-2 text-sm text-slate-600">Loading support requests…</p>
         </div>
         <CallbackSkeleton />
       </section>
@@ -274,7 +274,7 @@ export default function CallbackRequestsPage() {
             <Headphones className="h-5 w-5 text-blue-600" />
             Callback Requests
           </h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-slate-600">
             Manage customer callback requests from the mobile app.
           </p>
         </div>
@@ -311,7 +311,7 @@ export default function CallbackRequestsPage() {
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                 statusFilter === tab.id
                   ? "bg-blue-100 text-blue-600"
-                  : "bg-slate-800 text-slate-400 hover:text-slate-200"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
               }`}
             >
               {tab.label}
@@ -346,14 +346,14 @@ export default function CallbackRequestsPage() {
             <table className="admin-table min-w-[1000px]">
               <thead>
                 <tr>
-                  <th className="px-4 py-3 font-medium text-slate-300">Reference ID</th>
-                  <th className="px-4 py-3 font-medium text-slate-300">Customer Name</th>
-                  <th className="px-4 py-3 font-medium text-slate-300">Mobile</th>
-                  <th className="px-4 py-3 font-medium text-slate-300">Time Slot</th>
-                  <th className="px-4 py-3 font-medium text-slate-300">Requirement</th>
-                  <th className="px-4 py-3 font-medium text-slate-300">Status</th>
-                  <th className="px-4 py-3 font-medium text-slate-300">Created</th>
-                  <th className="px-4 py-3 font-medium text-slate-300">Actions</th>
+                  <th className="px-4 py-3 font-medium text-slate-700">Reference ID</th>
+                  <th className="px-4 py-3 font-medium text-slate-700">Customer Name</th>
+                  <th className="px-4 py-3 font-medium text-slate-700">Mobile</th>
+                  <th className="px-4 py-3 font-medium text-slate-700">Time Slot</th>
+                  <th className="px-4 py-3 font-medium text-slate-700">Requirement</th>
+                  <th className="px-4 py-3 font-medium text-slate-700">Status</th>
+                  <th className="px-4 py-3 font-medium text-slate-700">Created</th>
+                  <th className="px-4 py-3 font-medium text-slate-700">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -367,17 +367,17 @@ export default function CallbackRequestsPage() {
                       <td className="px-4 py-3 font-medium text-slate-900">
                         {row.customerName ?? "Guest"}
                       </td>
-                      <td className="px-4 py-3 text-slate-300">{row.mobileNumber}</td>
-                      <td className="px-4 py-3 text-slate-300">
+                      <td className="px-4 py-3 text-slate-700">{row.mobileNumber}</td>
+                      <td className="px-4 py-3 text-slate-700">
                         {SLOT_LABELS[row.preferredTimeSlot] ?? row.preferredTimeSlot}
                       </td>
-                      <td className="max-w-[200px] truncate px-4 py-3 text-slate-400">
+                      <td className="max-w-[200px] truncate px-4 py-3 text-slate-600">
                         {row.requirement}
                       </td>
                       <td className="px-4 py-3">
                         <StatusBadge status={row.status} />
                       </td>
-                      <td className="px-4 py-3 text-slate-400">{formatIst(row.createdAt)}</td>
+                      <td className="px-4 py-3 text-slate-600">{formatIst(row.createdAt)}</td>
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap gap-2">
                           <Button
@@ -416,7 +416,7 @@ export default function CallbackRequestsPage() {
           </Card>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-600">
               Showing {rangeStart}–{rangeEnd} of {filteredRows.length}
               {totalPages > 1 ? ` · Page ${page} of ${totalPages}` : ""}
             </p>
@@ -458,7 +458,7 @@ export default function CallbackRequestsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <Card className="w-full max-w-md space-y-4 p-6">
             <h3 className="text-lg font-semibold text-slate-900">Confirm status update</h3>
-            <p className="text-sm text-slate-400">{confirm.label}</p>
+            <p className="text-sm text-slate-600">{confirm.label}</p>
             <div className="flex justify-end gap-2">
               <Button
                 variant="outline"
@@ -513,7 +513,7 @@ function CallbackDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
@@ -549,7 +549,7 @@ function CallbackDrawer({
                     />
                     <p
                       className={`text-sm font-medium ${
-                        active ? "text-blue-600" : done ? "text-slate-200" : "text-slate-500"
+                        active ? "text-blue-600" : done ? "text-slate-800" : "text-slate-500"
                       }`}
                     >
                       {step.label}

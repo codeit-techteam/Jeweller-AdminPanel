@@ -464,15 +464,15 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
   return (
     <form className="space-y-10" onSubmit={handleSubmit(onSubmit)}>
       <section className="space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-800">
           Core
         </h3>
         <div>
-          <label className="mb-1 block text-sm text-slate-300">Name</label>
+          <label className="mb-1 block text-sm text-slate-700">Name</label>
           <Input placeholder="Product name" {...register("name")} />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-slate-300">Description</label>
+          <label className="mb-1 block text-sm text-slate-700">Description</label>
           <textarea
             className="min-h-24 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             placeholder="Description"
@@ -481,7 +481,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           <div>
-            <label className="mb-1 block text-sm text-slate-300">Price</label>
+            <label className="mb-1 block text-sm text-slate-700">Price</label>
             <Input
               placeholder="Price"
               type="number"
@@ -490,7 +490,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-slate-300">Status</label>
+            <label className="mb-1 block text-sm text-slate-700">Status</label>
             <select
               className="h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900"
               {...register("status")}
@@ -504,12 +504,12 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
       </section>
 
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-800">
           Category & Boutique
         </h3>
         <div className="grid gap-4 md:grid-cols-2">
           <div>
-            <label className="mb-1 block text-sm text-slate-300">Category</label>
+            <label className="mb-1 block text-sm text-slate-700">Category</label>
             <select
               className="h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-900"
               {...register("category_id")}
@@ -531,7 +531,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             </Button>
           </div>
           <div>
-            <label className="mb-1 block text-sm text-slate-300">
+            <label className="mb-1 block text-sm text-slate-700">
               Boutique (primary)
             </label>
             <select
@@ -555,7 +555,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
       </section>
 
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white/60 p-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-800">
           Size Manager
         </h3>
         <p className="text-xs text-slate-500">
@@ -637,7 +637,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
       </section>
 
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white/60 p-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-800">
           Metal Options
         </h3>
         <div className="flex flex-wrap gap-2">
@@ -661,30 +661,30 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
 
       <section className="grid gap-6 md:grid-cols-2">
         <div className="space-y-3 rounded-lg border border-slate-200 bg-white/40 p-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-800">
             Discount %
           </h3>
           <Input type="number" step="0.1" min={0} max={100} {...register("discount_percentage")} />
           {discountPreview}
         </div>
         <div className="space-y-3 rounded-lg border border-slate-200 bg-white/40 p-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-800">
             Ratings
           </h3>
-          <label className="block text-xs text-slate-400">Rating (0–5)</label>
+          <label className="block text-xs text-slate-600">Rating (0–5)</label>
           <Input type="number" step="0.1" {...register("rating")} />
-          <label className="block text-xs text-slate-400">Reviews count</label>
+          <label className="block text-xs text-slate-600">Reviews count</label>
           <Input type="number" {...register("reviews_count")} />
         </div>
       </section>
 
       <section className="space-y-4 rounded-lg border border-slate-200 bg-white/40 p-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-800">
           Specifications
         </h3>
         <div className="grid gap-4 md:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs text-slate-400">Metal</label>
+            <label className="mb-1 block text-xs text-slate-600">Metal</label>
             <Input
               value={specifications.metal ?? ""}
               onChange={(e) =>
@@ -696,7 +696,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-slate-600">
               Approx weight
             </label>
             <Input
@@ -711,7 +711,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-slate-600">
               Diamond carat
             </label>
             <Input
@@ -726,7 +726,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-slate-600">
               Dimensions
             </label>
             <Input
@@ -744,12 +744,12 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
       </section>
 
       <section className="space-y-4 rounded-lg border border-slate-200 bg-white/40 p-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-800">
           Price Break-up (₹)
         </h3>
         <div className="grid gap-4 md:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs text-slate-400">Gold</label>
+            <label className="mb-1 block text-xs text-slate-600">Gold</label>
             <Input
               type="number"
               value={priceGold}
@@ -757,7 +757,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">Gemstone</label>
+            <label className="mb-1 block text-xs text-slate-600">Gemstone</label>
             <Input
               type="number"
               value={priceGemstone}
@@ -765,7 +765,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-slate-600">
               Making charge
             </label>
             <Input
@@ -775,7 +775,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">GST</label>
+            <label className="mb-1 block text-xs text-slate-600">GST</label>
             <Input
               type="number"
               value={priceGst}
@@ -783,7 +783,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             />
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-xs text-slate-400">Total</label>
+            <label className="mb-1 block text-xs text-slate-600">Total</label>
             <Input
               type="number"
               value={priceTotal}
@@ -795,19 +795,19 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
 
       <section className="grid gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm text-slate-300">Gender</label>
+          <label className="mb-1 block text-sm text-slate-700">Gender</label>
           <Input {...register("gender")} placeholder="Women / Men …" />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-slate-300">Occasion</label>
+          <label className="mb-1 block text-sm text-slate-700">Occasion</label>
           <Input {...register("occasion")} placeholder="Engagement …" />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-slate-300">Style</label>
+          <label className="mb-1 block text-sm text-slate-700">Style</label>
           <Input {...register("style")} placeholder="Contemporary …" />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-slate-300">
+          <label className="mb-1 block text-sm text-slate-700">
             Collection name
           </label>
           <Input {...register("collection_name")} placeholder="" />
@@ -815,16 +815,16 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
       </section>
 
       <section className="space-y-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-800">
           Images & Video
         </h3>
         <div>
-          <label className="mb-2 block text-sm text-slate-300">
+          <label className="mb-2 block text-sm text-slate-700">
             Image Upload (JPEG / PNG / Webp — lightly compressed client-side when
             large)
           </label>
           <label
-            className="block cursor-pointer rounded-md border border-dashed border-slate-200 p-4 text-center text-sm text-slate-300 hover:bg-slate-800/50"
+            className="block cursor-pointer rounded-md border border-dashed border-slate-200 p-4 text-center text-sm text-slate-700 hover:bg-slate-50"
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => {
               event.preventDefault();
@@ -840,7 +840,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             {uploading ? "Uploading..." : "Drag/Drop or click to upload"}
           </label>
           {uploading ? (
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600">
               Upload progress: {uploadProgress}%
             </p>
           ) : null}
@@ -948,11 +948,11 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         ) : null}
 
         <div>
-          <label className="mb-2 block text-sm text-slate-300">
+          <label className="mb-2 block text-sm text-slate-700">
             Video Upload (MP4)
           </label>
           <label
-            className="block cursor-pointer rounded-md border border-dashed border-slate-200 p-4 text-center text-sm text-slate-300 hover:bg-slate-800/50"
+            className="block cursor-pointer rounded-md border border-dashed border-slate-200 p-4 text-center text-sm text-slate-700 hover:bg-slate-50"
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => {
               event.preventDefault();
@@ -971,7 +971,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
           </label>
           {videoUploading ? (
             <>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-600">
                 Upload progress: {videoUploadProgress}%
               </p>
               <Button
@@ -998,7 +998,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         <Input placeholder="Video URL" {...register("video_url")} />
         {videoUrl ? (
           <div className="space-y-3 rounded-lg border border-slate-200 p-3">
-            <p className="text-xs text-slate-400">Video preview</p>
+            <p className="text-xs text-slate-600">Video preview</p>
             <video
               className="h-48 w-full rounded-md bg-black object-contain"
               controls
@@ -1008,7 +1008,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             />
             <div className="grid gap-3 md:grid-cols-2">
               <div>
-                <p className="mb-1 text-xs font-medium text-slate-300">
+                <p className="mb-1 text-xs font-medium text-slate-700">
                   App gallery thumbnail
                 </p>
                 <p className="mb-2 text-[11px] text-slate-500">
@@ -1043,7 +1043,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
                 >
                   {posterWorking ? "Working…" : "Regenerate from video"}
                 </Button>
-                <label className="block cursor-pointer rounded-md border border-dashed border-slate-600 px-3 py-2 text-center text-xs text-slate-300 hover:bg-slate-800/50">
+                <label className="block cursor-pointer rounded-md border border-dashed border-slate-600 px-3 py-2 text-center text-xs text-slate-700 hover:bg-slate-50">
                   <input
                     className="hidden"
                     type="file"
@@ -1078,7 +1078,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         ) : null}
       </section>
 
-      <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-300">
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
         <Controller
           name="is_trending"
           control={control}

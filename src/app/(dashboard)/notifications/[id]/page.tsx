@@ -35,19 +35,19 @@ export default function NotificationDetailPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <Link
         href={ROUTES.notifications}
-        className="inline-flex h-9 items-center text-sm text-slate-300 hover:text-white"
+        className="inline-flex h-9 items-center text-sm text-slate-700 hover:text-slate-900"
       >
         <ArrowLeft className="mr-2 h-4 w-4" />
         Back to dashboard
       </Link>
 
       {isLoading || !data ? (
-        <p className="text-slate-400">Loading...</p>
+        <p className="text-slate-600">Loading...</p>
       ) : (
         <>
           <div>
             <h1 className="text-2xl font-semibold text-slate-900">{data.title}</h1>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-600">
               Sent {new Date(data.created_at).toLocaleString()} · {data.type} · Audience:{" "}
               {String(data.audience)}
             </p>
@@ -62,7 +62,7 @@ export default function NotificationDetailPage() {
 
           <Card className="space-y-3 p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Message</p>
-            <p className="text-slate-200">{data.message}</p>
+            <p className="text-slate-800">{data.message}</p>
             {data.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={data.image} alt="" className="mt-3 max-h-48 rounded-lg object-cover" />

@@ -134,30 +134,52 @@ export async function GET(
 
   await syncBoutiqueAssetUrls(supabase, boutique, supabaseUrl);
 
-  const { data: docRows, error: docsError } = await supabase
-    .from("business_documents")
+  const { data: verificationDocRows } = await supabase
+    .from("boutique_verification_documents")
     .select("*")
     .eq("boutique_id", id)
-    .order("type", { ascending: true });
+    .order("doc_type", { ascending: true });
 
-  if (docsError) {
-    return NextResponse.json(
-      { success: false, message: docsError.message },
-      { status: 500 },
-    );
+  let documents: BusinessDocument[] = [];
+
+  if (verificationDocRows && verificationDocRows.length > 0) {
+    documents = verificationDocRows.map((row) => ({
+      id: String(row.id),
+      boutique_id: String(row.boutique_id),
+      type: String(row.doc_type ?? "").toLowerCase(),
+      name: String(row.doc_type ?? "").replace(/_/g, " "),
+      file_url: resolveJewellerDocumentUrl(row.file_url, supabaseUrl) ?? "",
+      license_no: null,
+      status: String(row.status ?? "pending").toLowerCase(),
+      verified_at: row.reviewed_at ? String(row.reviewed_at) : null,
+      created_at: row.uploaded_at ? String(row.uploaded_at) : null,
+    }));
+  } else {
+    const { data: docRows, error: docsError } = await supabase
+      .from("business_documents")
+      .select("*")
+      .eq("boutique_id", id)
+      .order("type", { ascending: true });
+
+    if (docsError) {
+      return NextResponse.json(
+        { success: false, message: docsError.message },
+        { status: 500 },
+      );
+    }
+
+    documents = (docRows ?? []).map((row) => ({
+      id: String(row.id),
+      boutique_id: String(row.boutique_id),
+      type: String(row.type ?? ""),
+      name: String(row.name ?? ""),
+      file_url: resolveJewellerDocumentUrl(row.file_url, supabaseUrl) ?? "",
+      license_no: row.license_no ? String(row.license_no) : null,
+      status: String(row.status ?? "pending"),
+      verified_at: row.verified_at ? String(row.verified_at) : null,
+      created_at: row.created_at ? String(row.created_at) : null,
+    }));
   }
-
-  const documents: BusinessDocument[] = (docRows ?? []).map((row) => ({
-    id: String(row.id),
-    boutique_id: String(row.boutique_id),
-    type: String(row.type ?? ""),
-    name: String(row.name ?? ""),
-    file_url: resolveJewellerDocumentUrl(row.file_url, supabaseUrl) ?? "",
-    license_no: row.license_no ? String(row.license_no) : null,
-    status: String(row.status ?? "pending"),
-    verified_at: row.verified_at ? String(row.verified_at) : null,
-    created_at: row.created_at ? String(row.created_at) : null,
-  }));
 
   await syncBusinessDocumentUrls(supabase, documents, supabaseUrl);
 
@@ -247,7 +269,13 @@ export async function GET(
     created_at: boutique.created_at ? String(boutique.created_at) : null,
     updated_at: boutique.updated_at ? String(boutique.updated_at) : null,
     products_count: productsCount ?? 0,
+    verification_status:
+      (boutique.verification_status as StoreReviewDetails["verification_status"]) ?? "PENDING",
+    verification_rejected_reason: boutique.verification_rejected_reason
+      ? String(boutique.verification_rejected_reason)
+      : null,
     canReview: isAwaitingAdminReview(
+      boutique.verification_status ? String(boutique.verification_status) : null,
       boutique.store_status ? String(boutique.store_status) : null,
     ),
   };

@@ -131,13 +131,13 @@ export default function SendNotificationPage() {
         </Link>
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">Send Notification</h1>
-          <p className="text-sm text-slate-400">Preview before broadcasting to your audience.</p>
+          <p className="text-sm text-slate-600">Preview before broadcasting to your audience.</p>
         </div>
       </div>
 
       <Card className="space-y-4 p-5">
         <div>
-          <label className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
             Title
           </label>
           <Input
@@ -149,7 +149,7 @@ export default function SendNotificationPage() {
         </div>
 
         <div>
-          <label className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
             Message
           </label>
           <textarea
@@ -162,7 +162,7 @@ export default function SendNotificationPage() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
               Notification Type
             </label>
             <select
@@ -179,7 +179,7 @@ export default function SendNotificationPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
               Target Audience
             </label>
             <select
@@ -198,11 +198,11 @@ export default function SendNotificationPage() {
 
         {audience === "selected" ? (
           <div className="max-h-48 overflow-y-auto rounded-md border border-slate-200 p-3">
-            <p className="mb-2 text-xs text-slate-400">{selectedUsersLabel}</p>
+            <p className="mb-2 text-xs text-slate-600">{selectedUsersLabel}</p>
             {users.map((user) => (
               <label
                 key={user.id}
-                className="flex cursor-pointer items-center gap-2 py-1 text-sm text-slate-200"
+                className="flex cursor-pointer items-center gap-2 py-1 text-sm text-slate-800"
               >
                 <input
                   type="checkbox"
@@ -227,7 +227,7 @@ export default function SendNotificationPage() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
               Action Type
             </label>
             <select
@@ -244,7 +244,7 @@ export default function SendNotificationPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
               Action ID
             </label>
             <Input
@@ -259,7 +259,7 @@ export default function SendNotificationPage() {
 
         {actionType === "url" ? (
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
               Custom URL / deep link
             </label>
             <Input
@@ -298,7 +298,7 @@ export default function SendNotificationPage() {
               />
             ) : null}
             <p className="text-base font-semibold text-slate-900">{title || "Notification title"}</p>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-slate-600">
               {message || "Notification message will appear here."}
             </p>
             <p className="mt-3 text-xs text-slate-500">

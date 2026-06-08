@@ -45,7 +45,7 @@ export function CmsImageUpload({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm text-slate-300">{label}</label>
+      <label className="block text-sm text-slate-700">{label}</label>
       {helper ? (
         <p className="text-xs text-slate-500">{helper}</p>
       ) : null}
@@ -69,7 +69,7 @@ export function CmsImageUpload({
         )}
         <div className="flex-1 space-y-2">
           <label
-            className="block cursor-pointer rounded-md border border-dashed border-slate-200 p-3 text-center text-sm text-slate-300 hover:bg-slate-800/50"
+            className="block cursor-pointer rounded-md border border-dashed border-slate-200 p-3 text-center text-sm text-slate-700 hover:bg-slate-50"
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => {
               event.preventDefault();

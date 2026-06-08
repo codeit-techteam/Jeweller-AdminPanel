@@ -33,6 +33,8 @@ api.interceptors.request.use((config) => {
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    config.headers["x-admin-session"] = "authenticated";
+    config.headers["x-admin-id"] = "platform-admin";
     console.info("[api:request]", {
       method: config.method,
       url: requestUrl,
